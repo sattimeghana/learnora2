@@ -11,7 +11,7 @@ import type {
   QuizAttemptRecord,
   FeedbackEntry,
   UserProfile,
-} from '../shared/types';
+} from '../shared/types.ts';
 import {
   UserModel,
   CourseModel,
@@ -23,14 +23,14 @@ import {
   QuizAttemptModel,
   FeedbackModel,
   AdminCredentialModel,
-} from './models';
+} from './models.ts';
 import {
   SEED_COURSES,
   SEED_MARATHONS,
   SEED_IMPORTANT_TOPICS,
   SEED_PROBLEMS,
   SEED_QUIZZES,
-} from './seedData';
+} from './seedData.ts';
 
 export interface StoredUser extends UserProfile {
   passwordHash: string;

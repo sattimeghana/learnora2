@@ -8,7 +8,7 @@ import type {
   SupportedLanguage,
   TestCase,
   TestCaseResult,
-} from '../shared/types';
+} from '../shared/types.ts';
 
 const MAX_OUTPUT_BYTES = 64 * 1024;
 const COMPILE_TIMEOUT_MS = 8000;

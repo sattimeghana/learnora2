@@ -62,7 +62,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {mode === 'login' ? 'Sign In to LEARNORA' : 'Create Student Account'}
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              Save lesson progress, code submissions, and quiz scores.
+              {mode === 'login'
+                ? 'Sign in with your email and password. New emails register automatically as student accounts.'
+                : 'Save lesson progress, code submissions, and quiz scores.'}
             </p>
           </div>
           <button

@@ -103,16 +103,48 @@ export function createApiRouter(): Router {
 
   router.post('/auth/login', async (req, res) => {
     const schema = z.object({
-      email: z.string().trim().email(),
-      password: z.string().min(1),
+      email: z.string().trim().email().max(120),
+      password: z.string().min(6).max(128),
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: 'Valid email and password are required.' });
+      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Valid email and password (min 6 chars) are required.' });
       return;
     }
-    const user = await db.findUserByEmail(parsed.data.email);
-    if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
+    const normalizedEmail = parsed.data.email.toLowerCase();
+    let user = await db.findUserByEmail(normalizedEmail);
+    if (!user) {
+      const passwordHash = await hashPassword(parsed.data.password);
+      const today = todayKey();
+      const rawPrefix = normalizedEmail.split('@')[0]?.replace(/[._-]+/g, ' ').trim() || 'Student';
+      const derivedName = rawPrefix
+        .split(/\s+/)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ')
+        .slice(0, 60);
+
+      user = await db.createUser({
+        id: `usr_${crypto.randomUUID()}`,
+        name: derivedName.length >= 2 ? derivedName : 'LEARNORA Student',
+        email: normalizedEmail,
+        passwordHash,
+        role: 'student',
+        avatarUrl: '/src/assets/images/academy_avatar_default_1796142625346.jpg',
+        bio: 'Computer Science & Software Engineering Learner',
+        targetTrack: 'C Programming & DSA',
+        enrolledCourses: ['course-c'],
+        completedTopics: [],
+        completedMarathons: [],
+        marathonResume: {},
+        solvedProblems: [],
+        attemptedProblems: [],
+        streakDays: 1,
+        lastActiveDate: today,
+        weeklyActivity: { [today]: 1 },
+        badges: ['Academy Explorer'],
+        createdAt: new Date().toISOString(),
+      });
+    } else if (!(await verifyPassword(parsed.data.password, user.passwordHash))) {
       res.status(401).json({ error: 'Invalid email or password.' });
       return;
     }

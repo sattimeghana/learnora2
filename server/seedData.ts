@@ -5,7 +5,7 @@ import type {
   CodingProblem,
   Quiz,
   TopicItem,
-} from '../shared/types';
+} from '../shared/types.ts';
 
 function makeTopic(
   id: string,

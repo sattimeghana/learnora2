@@ -1,0 +1,3065 @@
+{
+  "users": [],
+  "courses": [
+    {
+      "id": "course-c",
+      "slug": "c-programming",
+      "title": "C Programming Mastery",
+      "shortName": "C Programming",
+      "category": "Systems & Core",
+      "description": "Master procedural programming, memory layout, pointers, arrays, structures, and file handling from first principles to systems-level fluency.",
+      "objectives": [
+        "Understand C compilation stages, types, operators, and formatted I/O",
+        "Control program flow using branching and loop constructs",
+        "Manipulate contiguous arrays, matrices, and null-terminated strings",
+        "Master pointers, pointer arithmetic, recursion, and dynamic heap allocation",
+        "Persist structured records using structs, unions, enums, and file streams"
+      ],
+      "estimatedHours": 28,
+      "imageUrl": "/src/assets/images/academy_c_systems_1796142624039.jpg",
+      "units": [
+        {
+          "id": "c-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Fundamentals of C",
+          "description": "Introduction to C, program anatomy, tokens, data types, operators, and standard I/O.",
+          "topics": [
+            {
+              "id": "c-u1-intro",
+              "title": "Introduction & Structure of C Programs",
+              "summary": "Every C program compiles from preprocessor directives down to machine instructions starting execution at main().",
+              "explanation": "C is a compiled, statically typed procedural language designed for operating systems and embedded engineering. A standard program contains preprocessor includes (#include <stdio.h>), global declarations, the entry point int main(void), statements ending in semicolons, and a return status code.",
+              "realWorldExample": "Operating system kernels like Linux and embedded microcontrollers rely on C for direct hardware control.",
+              "algorithmSteps": [
+                "Preprocess #include headers and macros",
+                "Compile source translation unit to assembly/object code",
+                "Link standard library functions like printf and scanf",
+                "Execute statements sequentially beginning at main()"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Minimal C Program Structure",
+                  "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Welcome to LEARNORA C Academy\\n\");\n    return 0;\n}",
+                  "expectedOutput": "Welcome to LEARNORA C Academy"
+                }
+              ],
+              "revisionNotes": [
+                "Every statement ends with ;",
+                "main() returns 0 on normal exit",
+                "#include <stdio.h> provides printf/scanf"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "loops",
+              "relatedProblemId": "prob-sum-two",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Introduction & Structure of C Programs essential in production systems?",
+                  "answer": "Introduction & Structure of C Programs provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u1-intro-mcq-1",
+                  "question": "Which statement best describes Introduction & Structure of C Programs?",
+                  "options": [
+                    "Every C program compiles from preprocessor directives down to machine instructions starting execution at main().",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Every C program compiles from preprocessor directives down to machine instructions starting execution at main()."
+                }
+              ]
+            },
+            {
+              "id": "c-u1-tokens",
+              "title": "Keywords, Identifiers, Variables & Constants",
+              "summary": "Identifiers name memory locations while keywords reserve language syntax and const enforces immutability.",
+              "explanation": "C has 32 standard ANSI keywords (such as int, return, if, while, struct) that cannot be used as variable names. Variables reserve typed stack or static storage; constants declared with const or #define prevent accidental mutation.",
+              "realWorldExample": "Configuration limits such as MAX_USERS or PI are stored as constants so formulas remain consistent across modules.",
+              "algorithmSteps": [
+                "Choose descriptive identifier names starting with a letter or underscore",
+                "Declare type before identifier (e.g., int count = 0;)",
+                "Use const for read-only variables verified by the compiler"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Variables and Constants",
+                  "code": "#include <stdio.h>\n#define MAX_SCORE 100\n\nint main() {\n    const double pi = 3.14159;\n    int score = 92;\n    printf(\"Score: %d / %d, Pi: %.2f\\n\", score, MAX_SCORE, pi);\n    return 0;\n}",
+                  "expectedOutput": "Score: 92 / 100, Pi: 3.14"
+                }
+              ],
+              "revisionNotes": [
+                "Identifiers are case-sensitive",
+                "Never start identifiers with digits",
+                "Prefer const over magic numbers"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is Keywords, Identifiers, Variables & Constants essential in production systems?",
+                  "answer": "Keywords, Identifiers, Variables & Constants provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u1-tokens-mcq-1",
+                  "question": "Which statement best describes Keywords, Identifiers, Variables & Constants?",
+                  "options": [
+                    "Identifiers name memory locations while keywords reserve language syntax and const enforces immutability.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Identifiers name memory locations while keywords reserve language syntax and const enforces immutability."
+                }
+              ]
+            },
+            {
+              "id": "c-u1-types-ops-io",
+              "title": "Data Types, Operators & Input/Output",
+              "summary": "Primitive types (int, float, double, char) define byte width and representation; operators transform values.",
+              "explanation": "C provides signed/unsigned integer types, floating-point types, and char. Arithmetic, relational, logical (&&, ||, !), bitwise (&, |, ^, <<, >>), and assignment operators obey strict precedence. printf() and scanf() format data via %d, %f, %lf, %c, and %s specifiers.",
+              "realWorldExample": "Financial calculators use double precision and modulus (%) checks for divisibility and pagination offsets.",
+              "algorithmSteps": [
+                "Select appropriate type width (int vs long long, float vs double)",
+                "Pass variable addresses (&x) to scanf()",
+                "Watch integer division truncation (5 / 2 == 2)"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Operators and Formatted I/O",
+                  "code": "#include <stdio.h>\n\nint main() {\n    int a = 15, b = 4;\n    printf(\"Sum=%d Div=%d Mod=%d Exact=%.2f\\n\", a + b, a / b, a % b, (double)a / b);\n    return 0;\n}",
+                  "expectedOutput": "Sum=19 Div=3 Mod=3 Exact=3.75"
+                }
+              ],
+              "revisionNotes": [
+                "Use &var in scanf for scalar types",
+                "Cast one operand to double for floating division",
+                "sizeof(type) yields bytes"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is Data Types, Operators & Input/Output essential in production systems?",
+                  "answer": "Data Types, Operators & Input/Output provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u1-types-ops-io-mcq-1",
+                  "question": "Which statement best describes Data Types, Operators & Input/Output?",
+                  "options": [
+                    "Primitive types (int, float, double, char) define byte width and representation; operators transform values.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Primitive types (int, float, double, char) define byte width and representation; operators transform values."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c-unit-2",
+          "unitNumber": 2,
+          "title": "Unit 2: Control Statements",
+          "description": "If-else, nested branching, switch-case, for/while/do-while loops, and break/continue.",
+          "topics": [
+            {
+              "id": "c-u2-branching",
+              "title": "If, Else, Nested If & Switch Statements",
+              "summary": "Conditional statements evaluate boolean expressions (0 = false, non-zero = true) to select execution paths.",
+              "explanation": "if/else and nested if chains handle range conditions, while switch-case dispatches discrete integer or character constants efficiently using jump tables. Always include break inside switch cases to avoid unintentional fall-through.",
+              "realWorldExample": "Menu-driven CLI calculators and HTTP status routers dispatch behavior based on command codes.",
+              "algorithmSteps": [
+                "Evaluate condition expression",
+                "Execute matching branch block",
+                "In switch, match case label and terminate with break"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Grade Classifier with Nested If & Switch",
+                  "code": "#include <stdio.h>\n\nint main() {\n    int marks = 86;\n    char grade = (marks >= 90) ? 'A' : (marks >= 80) ? 'B' : 'C';\n    switch (grade) {\n        case 'A': printf(\"Distinction\\n\"); break;\n        case 'B': printf(\"Merit\\n\"); break;\n        default: printf(\"Pass\\n\");\n    }\n    return 0;\n}",
+                  "expectedOutput": "Merit"
+                }
+              ],
+              "revisionNotes": [
+                "In C, 0 is false and any non-zero value is true",
+                "Always add break in switch cases",
+                "Use braces {} for clarity"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "loops",
+              "interviewQuestions": [
+                {
+                  "question": "Why is If, Else, Nested If & Switch Statements essential in production systems?",
+                  "answer": "If, Else, Nested If & Switch Statements provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u2-branching-mcq-1",
+                  "question": "Which statement best describes If, Else, Nested If & Switch Statements?",
+                  "options": [
+                    "Conditional statements evaluate boolean expressions (0 = false, non-zero = true) to select execution paths.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Conditional statements evaluate boolean expressions (0 = false, non-zero = true) to select execution paths."
+                }
+              ]
+            },
+            {
+              "id": "c-u2-loops",
+              "title": "For, While, Do-While, Break & Continue",
+              "summary": "Iteration constructs repeat blocks while a guard holds; break exits early and continue skips to the next iteration.",
+              "explanation": "for loops consolidate initialization, condition, and update in one header—ideal for counted loops. while checks the guard before entering; do-while guarantees at least one execution. break terminates the innermost loop immediately, whereas continue jumps to the next condition check.",
+              "realWorldExample": "Batch data processors, pattern generators, and retry loops rely on deterministic loop invariants.",
+              "algorithmSteps": [
+                "Initialize loop control variable",
+                "Check continuation condition before body (or after in do-while)",
+                "Update control variable cleanly to avoid infinite loops"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Loop Control with Continue and Break",
+                  "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 8; i++) {\n        if (i % 2 == 0) continue;\n        if (i > 6) break;\n        printf(\"%d \", i);\n    }\n    return 0;\n}",
+                  "expectedOutput": "1 3 5 "
+                }
+              ],
+              "revisionNotes": [
+                "do-while ends with a semicolon",
+                "continue skips remaining body statements",
+                "Verify termination condition"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "loops",
+              "relatedProblemId": "prob-pattern-pyramid",
+              "interviewQuestions": [
+                {
+                  "question": "Why is For, While, Do-While, Break & Continue essential in production systems?",
+                  "answer": "For, While, Do-While, Break & Continue provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u2-loops-mcq-1",
+                  "question": "Which statement best describes For, While, Do-While, Break & Continue?",
+                  "options": [
+                    "Iteration constructs repeat blocks while a guard holds; break exits early and continue skips to the next iteration.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Iteration constructs repeat blocks while a guard holds; break exits early and continue skips to the next iteration."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c-unit-3",
+          "unitNumber": 3,
+          "title": "Unit 3: Arrays and Strings",
+          "description": "1D arrays, 2D matrices, matrix operations, and C string library manipulation.",
+          "topics": [
+            {
+              "id": "c-u3-arrays",
+              "title": "One-Dimensional & Two-Dimensional Arrays & Matrices",
+              "summary": "Arrays store fixed-size homogeneous elements in contiguous memory, enabling O(1) index calculation.",
+              "explanation": "An array int arr[5] allocates 5 consecutive integers in memory. Element arr[i] resides at base_address + i * sizeof(int). 2D arrays int mat[R][C] store rows consecutively in row-major order, supporting matrix addition, multiplication, and transpose.",
+              "realWorldExample": "Image pixel buffers, game boards, and linear algebra kernels represent grids as 2D arrays.",
+              "algorithmSteps": [
+                "Declare fixed capacity or pass size alongside array pointer",
+                "Index from 0 to N - 1 strictly within bounds",
+                "Use nested loops (row outer, col inner) for cache-friendly matrix traversal"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "2D Matrix Transpose",
+                  "code": "#include <stdio.h>\n\nint main() {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    for (int j = 0; j < 3; j++) {\n        for (int i = 0; i < 2; i++) printf(\"%d \", m[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+                  "expectedOutput": "1 4 \n2 5 \n3 6 "
+                }
+              ],
+              "revisionNotes": [
+                "0-based indexing: valid range [0..N-1]",
+                "C stores 2D arrays in row-major order",
+                "Out-of-bounds access is undefined behavior"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "arrays",
+              "relatedProblemId": "prob-reverse-array",
+              "interviewQuestions": [
+                {
+                  "question": "Why is One-Dimensional & Two-Dimensional Arrays & Matrices essential in production systems?",
+                  "answer": "One-Dimensional & Two-Dimensional Arrays & Matrices provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u3-arrays-mcq-1",
+                  "question": "Which statement best describes One-Dimensional & Two-Dimensional Arrays & Matrices?",
+                  "options": [
+                    "Arrays store fixed-size homogeneous elements in contiguous memory, enabling O(1) index calculation.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Arrays store fixed-size homogeneous elements in contiguous memory, enabling O(1) index calculation."
+                }
+              ]
+            },
+            {
+              "id": "c-u3-strings",
+              "title": "String Functions & String Manipulation",
+              "summary": "C strings are char arrays terminated by the null character '\\0', manipulated via <string.h>.",
+              "explanation": "Because C lacks a built-in string object, strings end with '\\0' (ASCII 0). Standard <string.h> provides strlen, strcpy/strncpy, strcat, and strcmp. Always reserve +1 byte for the null terminator.",
+              "realWorldExample": "Network protocol parsers and CLI tokenizers scan char buffers up to '\\0'.",
+              "algorithmSteps": [
+                "Allocate size >= length + 1 for '\\0'",
+                "Compare strings with strcmp(a, b) == 0, never a == b",
+                "Use two-pointer swapping for in-place reversal or palindrome checks"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "String Length & Comparison",
+                  "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[] = \"Learnora\";\n    printf(\"Len=%zu Match=%d\\n\", strlen(s), strcmp(s, \"Learnora\") == 0);\n    return 0;\n}",
+                  "expectedOutput": "Len=8 Match=1"
+                }
+              ],
+              "revisionNotes": [
+                "Always leave room for '\\0'",
+                "strcmp returns 0 when strings are equal",
+                "Avoid unsafe gets(); use fgets()"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "arrays",
+              "relatedProblemId": "prob-palindrome-string",
+              "interviewQuestions": [
+                {
+                  "question": "Why is String Functions & String Manipulation essential in production systems?",
+                  "answer": "String Functions & String Manipulation provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u3-strings-mcq-1",
+                  "question": "Which statement best describes String Functions & String Manipulation?",
+                  "options": [
+                    "C strings are char arrays terminated by the null character '\\0', manipulated via <string.h>.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "C strings are char arrays terminated by the null character '\\0', manipulated via <string.h>."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c-unit-4",
+          "unitNumber": 4,
+          "title": "Unit 4: Functions and Pointers",
+          "description": "User-defined functions, recursion, call by value/reference, pointers, and pointer arithmetic.",
+          "topics": [
+            {
+              "id": "c-u4-functions",
+              "title": "User-Defined Functions, Recursion & Call by Value",
+              "summary": "Functions decompose logic into reusable stack frames; recursion solves self-similar subproblems using a base case.",
+              "explanation": "By default C uses Call by Value—passing copies of arguments onto the callee stack frame. Modifying a parameter inside the function does not alter the caller variable unless a pointer address is passed. Recursive functions call themselves with smaller inputs until reaching a terminating base case.",
+              "realWorldExample": "Divide-and-conquer algorithms like Merge Sort and filesystem directory walkers use recursion.",
+              "algorithmSteps": [
+                "Declare function prototype before main() if defined below",
+                "Define an explicit base case in every recursive function",
+                "Pass pointers (&x) when the callee must mutate caller variables"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Recursive Factorial",
+                  "code": "#include <stdio.h>\n\nlong fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    printf(\"5! = %ld\\n\", fact(5));\n    return 0;\n}",
+                  "expectedOutput": "5! = 120"
+                }
+              ],
+              "revisionNotes": [
+                "Missing base case causes stack overflow",
+                "Call by value copies arguments",
+                "Tail recursion reduces stack depth"
+              ],
+              "videoDurationSec": 420,
+              "relatedProblemId": "prob-factorial-recursion",
+              "interviewQuestions": [
+                {
+                  "question": "Why is User-Defined Functions, Recursion & Call by Value essential in production systems?",
+                  "answer": "User-Defined Functions, Recursion & Call by Value provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u4-functions-mcq-1",
+                  "question": "Which statement best describes User-Defined Functions, Recursion & Call by Value?",
+                  "options": [
+                    "Functions decompose logic into reusable stack frames; recursion solves self-similar subproblems using a base case.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Functions decompose logic into reusable stack frames; recursion solves self-similar subproblems using a base case."
+                }
+              ]
+            },
+            {
+              "id": "c-u4-pointers",
+              "title": "Pointers, Pointer Arithmetic & Arrays with Pointers",
+              "summary": "A pointer holds a virtual memory address; incrementing a pointer steps by sizeof(*ptr) bytes.",
+              "explanation": "The address-of operator (&) yields a variable's location, and the dereference operator (*) accesses the value at that address. When p points to an int array element, p + 1 advances by sizeof(int) bytes (typically 4 bytes). Array names decay to pointers to their first element (&arr[0]).",
+              "realWorldExample": "Zero-copy packet buffers, dynamic linked structures, and C swap routines operate via pointers.",
+              "algorithmSteps": [
+                "Initialize pointers to NULL or a valid address before dereferencing",
+                "Use *p to read or write the target memory cell",
+                "Advance pointer p++ to walk contiguous arrays"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Pointer Swap & Array Traversal",
+                  "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int tmp = *a; *a = *b; *b = tmp;\n}\n\nint main() {\n    int x = 10, y = 25;\n    swap(&x, &y);\n    printf(\"x=%d y=%d\\n\", x, y);\n    return 0;\n}",
+                  "expectedOutput": "x=25 y=10"
+                }
+              ],
+              "revisionNotes": [
+                "Never dereference NULL or uninitialized pointers",
+                "arr[i] is equivalent to *(arr + i)",
+                "p + k offsets by k * sizeof(*p)"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "pointers",
+              "relatedProblemId": "prob-pointer-sum",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Pointers, Pointer Arithmetic & Arrays with Pointers essential in production systems?",
+                  "answer": "Pointers, Pointer Arithmetic & Arrays with Pointers provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u4-pointers-mcq-1",
+                  "question": "Which statement best describes Pointers, Pointer Arithmetic & Arrays with Pointers?",
+                  "options": [
+                    "A pointer holds a virtual memory address; incrementing a pointer steps by sizeof(*ptr) bytes.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "A pointer holds a virtual memory address; incrementing a pointer steps by sizeof(*ptr) bytes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c-unit-5",
+          "unitNumber": 5,
+          "title": "Unit 5: Structures, Memory & File Handling",
+          "description": "Structures, unions, enumerations, malloc/calloc/realloc/free, and FILE* streams.",
+          "topics": [
+            {
+              "id": "c-u5-structs-unions",
+              "title": "Structures, Unions & Enumerations",
+              "summary": "struct groups heterogeneous fields in separate memory offsets, union overlays fields in shared memory, and enum names integer states.",
+              "explanation": "Structures model composite entities (like Student or Node). Unions share the same memory block across all members—sizing to the largest member—useful for variant records and hardware registers. Enums improve readability for finite state machines.",
+              "realWorldExample": "Database row records, network headers, and AST nodes in compilers use tagged unions and structs.",
+              "algorithmSteps": [
+                "Define struct layout and access fields with dot (.) or arrow (->) via pointer",
+                "Remember union stores only one active member at a time",
+                "Use typedef to simplify custom type names"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Struct and Enum Example",
+                  "code": "#include <stdio.h>\n\ntypedef enum { BEGINNER, INTERMEDIATE, ADVANCED } Level;\ntypedef struct { char name[20]; int score; Level lvl; } Student;\n\nint main() {\n    Student s = {\"Aarav\", 95, ADVANCED};\n    printf(\"%s: %d (Level %d)\\n\", s.name, s.score, s.lvl);\n    return 0;\n}",
+                  "expectedOutput": "Aarav: 95 (Level 2)"
+                }
+              ],
+              "revisionNotes": [
+                "struct size includes alignment padding",
+                "union size equals its largest field",
+                "Use -> when accessing via struct pointer"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is Structures, Unions & Enumerations essential in production systems?",
+                  "answer": "Structures, Unions & Enumerations provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u5-structs-unions-mcq-1",
+                  "question": "Which statement best describes Structures, Unions & Enumerations?",
+                  "options": [
+                    "struct groups heterogeneous fields in separate memory offsets, union overlays fields in shared memory, and enum names integer states.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "struct groups heterogeneous fields in separate memory offsets, union overlays fields in shared memory, and enum names integer states."
+                }
+              ]
+            },
+            {
+              "id": "c-u5-dma-files",
+              "title": "Dynamic Memory Allocation & File Handling",
+              "summary": "malloc/calloc/realloc manage heap memory at runtime; fopen/fprintf/fscanf/fclose persist data to disk.",
+              "explanation": "Heap allocation (<stdlib.h>) lets programs size buffers dynamically based on runtime input; every malloc/calloc must be checked against NULL and paired with free(). File handling uses FILE* handles opened in modes (\"r\", \"w\", \"a\", \"rb\", \"wb\") and always closed via fclose().",
+              "realWorldExample": "Log writers, binary serializers, and dynamic graph adjacency lists rely on heap allocation and file I/O.",
+              "algorithmSteps": [
+                "Allocate n * sizeof(T) bytes with malloc or zeroed with calloc",
+                "Check if ptr == NULL before using allocated memory",
+                "Always call free(ptr) and fclose(fp) to avoid leaks"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Dynamic Array with malloc & free",
+                  "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 4;\n    int *arr = (int *)malloc(n * sizeof(int));\n    if (!arr) return 1;\n    for (int i = 0; i < n; i++) arr[i] = (i + 1) * 10;\n    for (int i = 0; i < n; i++) printf(\"%d \", arr[i]);\n    free(arr);\n    return 0;\n}",
+                  "expectedOutput": "10 20 30 40 "
+                }
+              ],
+              "revisionNotes": [
+                "calloc initializes allocated bytes to 0",
+                "realloc resizes existing heap blocks",
+                "Set ptr = NULL after free(ptr)"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "pointers",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Dynamic Memory Allocation & File Handling essential in production systems?",
+                  "answer": "Dynamic Memory Allocation & File Handling provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "c-u5-dma-files-mcq-1",
+                  "question": "Which statement best describes Dynamic Memory Allocation & File Handling?",
+                  "options": [
+                    "malloc/calloc/realloc manage heap memory at runtime; fopen/fprintf/fscanf/fclose persist data to disk.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "malloc/calloc/realloc manage heap memory at runtime; fopen/fprintf/fscanf/fclose persist data to disk."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-dsa",
+      "slug": "dsa",
+      "title": "Data Structures & Algorithms (DSA)",
+      "shortName": "DSA",
+      "category": "Core CS & Interviews",
+      "description": "Complete algorithmic problem-solving track covering complexity analysis, linear structures, trees, graphs, searching, sorting, hashing, and recursion.",
+      "objectives": [
+        "Analyze asymptotic Time & Space Complexity using Big O notation",
+        "Implement Arrays, Strings, Linked Lists, Stacks, Queues, and Circular Queues",
+        "Master Binary Trees, BSTs, Traversals, Graphs, BFS, and DFS",
+        "Design efficient Searching, Sorting, Hashing, and Recursive solutions"
+      ],
+      "estimatedHours": 42,
+      "imageUrl": "/src/assets/images/academy_dsa_trees_1796142624776.jpg",
+      "units": [
+        {
+          "id": "dsa-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Complexity & Linear Structures",
+          "description": "Intro to DSA, Time & Space Complexity, Big O, Arrays, Strings, Linked Lists.",
+          "topics": [
+            {
+              "id": "dsa-intro-complexity",
+              "title": "Introduction to Data Structures, Time & Space Complexity & Big O",
+              "summary": "Big O characterizes upper-bound growth rates of operations and auxiliary memory as input size n scales.",
+              "explanation": "Data structures organize information for efficient access and mutation. Time complexity counts dominant primitive operations: O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n^2) quadratic. Space complexity measures extra auxiliary memory beyond the input.",
+              "realWorldExample": "Choosing an O(n log n) sort over O(n^2) reduces 1,000,000-row sorting from hours to milliseconds.",
+              "algorithmSteps": [
+                "Identify dominant loops or recursive branching factor",
+                "Drop constant coefficients and lower-order terms",
+                "Distinguish best, average, and worst-case bounds"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "O(1) vs O(n) vs O(log n)",
+                  "code": "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(binary_search([2, 5, 8, 12, 16, 23], 16))",
+                  "expectedOutput": "4"
+                },
+                {
+                  "language": "c",
+                  "title": "C Binary Search",
+                  "code": "#include <stdio.h>\nint bsearch_idx(int a[], int n, int t) {\n    int l = 0, r = n - 1;\n    while (l <= r) {\n        int m = l + (r - l) / 2;\n        if (a[m] == t) return m;\n        if (a[m] < t) l = m + 1; else r = m - 1;\n    }\n    return -1;\n}\nint main() { int a[] = {2,5,8,12,16}; printf(\"%d\\n\", bsearch_idx(a,5,12)); return 0; }",
+                  "expectedOutput": "3"
+                },
+                {
+                  "language": "java",
+                  "title": "Java Binary Search",
+                  "code": "public class Main {\n  static int search(int[] a, int t) {\n    int l = 0, r = a.length - 1;\n    while (l <= r) {\n      int m = l + (r - l) / 2;\n      if (a[m] == t) return m;\n      if (a[m] < t) l = m + 1; else r = m - 1;\n    }\n    return -1;\n  }\n  public static void main(String[] args) { System.out.println(search(new int[]{2,5,8,12,16}, 12)); }\n}",
+                  "expectedOutput": "3"
+                }
+              ],
+              "revisionNotes": [
+                "O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n)",
+                "Halving search space each step gives O(log n)"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "sorting-searching",
+              "pseudocode": "function binarySearch(A, target):\n  low <- 0, high <- length(A) - 1\n  while low <= high:\n    mid <- low + (high - low) / 2\n    if A[mid] == target: return mid\n    if A[mid] < target: low <- mid + 1 else high <- mid - 1\n  return -1",
+              "complexity": {
+                "time": "O(log n)",
+                "space": "O(1)"
+              },
+              "relatedProblemId": "prob-binary-search",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Introduction to Data Structures, Time & Space Complexity & Big O essential in production systems?",
+                  "answer": "Introduction to Data Structures, Time & Space Complexity & Big O provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-intro-complexity-mcq-1",
+                  "question": "Which statement best describes Introduction to Data Structures, Time & Space Complexity & Big O?",
+                  "options": [
+                    "Big O characterizes upper-bound growth rates of operations and auxiliary memory as input size n scales.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Big O characterizes upper-bound growth rates of operations and auxiliary memory as input size n scales."
+                }
+              ]
+            },
+            {
+              "id": "dsa-arrays-strings",
+              "title": "Arrays & Strings Algorithmic Patterns",
+              "summary": "Two-pointers, sliding window, and prefix sums solve subarray and string problems in linear time.",
+              "explanation": "Arrays offer O(1) random access and cache locality, while insertion/deletion in the middle costs O(n). Strings combine array indexing with frequency maps and two-pointer palindromic or window invariants.",
+              "realWorldExample": "Rate limiters use sliding windows over timestamps; DNA sequence matchers scan string windows.",
+              "algorithmSteps": [
+                "Evaluate if sorting or two pointers eliminate nested O(n^2) loops",
+                "Use prefix sums for O(1) range sum queries",
+                "Track character counts with fixed-size 26/256 arrays"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Two-Pointer Reverse Array",
+                  "code": "arr = [10, 20, 30, 40, 50]\nl, r = 0, len(arr) - 1\nwhile l < r:\n    arr[l], arr[r] = arr[r], arr[l]\n    l += 1; r -= 1\nprint(*arr)",
+                  "expectedOutput": "50 40 30 20 10"
+                }
+              ],
+              "revisionNotes": [
+                "Two pointers cut O(n^2) pairs to O(n)",
+                "Sliding window maintains dynamic subarray invariants"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "arrays",
+              "complexity": {
+                "time": "O(n)",
+                "space": "O(1)"
+              },
+              "relatedProblemId": "prob-reverse-array",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Arrays & Strings Algorithmic Patterns essential in production systems?",
+                  "answer": "Arrays & Strings Algorithmic Patterns provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-arrays-strings-mcq-1",
+                  "question": "Which statement best describes Arrays & Strings Algorithmic Patterns?",
+                  "options": [
+                    "Two-pointers, sliding window, and prefix sums solve subarray and string problems in linear time.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Two-pointers, sliding window, and prefix sums solve subarray and string problems in linear time."
+                }
+              ]
+            },
+            {
+              "id": "dsa-linked-lists",
+              "title": "Linked Lists (Singly, Doubly & Cycle Detection)",
+              "summary": "Linked lists link heap-allocated nodes via next pointers, allowing O(1) insertion/deletion at known positions.",
+              "explanation": "Unlike contiguous arrays, linked list nodes reside anywhere in heap memory and connect via pointers. Singly lists track next; doubly lists track prev and next. Floyd's tortoise-and-hare fast/slow pointers detect cycles in O(1) space.",
+              "realWorldExample": "Browser back/forward history, LRU cache doubly-linked queues, and OS free-block chains.",
+              "algorithmSteps": [
+                "Preserve next pointer before relinking nodes",
+                "Use a dummy head node to simplify edge-case deletions",
+                "Advance slow by 1 and fast by 2 for middle or cycle detection"
+              ],
+              "codeExamples": [
+                {
+                  "language": "c",
+                  "title": "Linked List Traversal in C",
+                  "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\nint main() {\n    struct Node b = {20, NULL}, a = {10, &b};\n    for (struct Node *cur = &a; cur; cur = cur->next) printf(\"%d -> \", cur->data);\n    printf(\"NULL\\n\");\n    return 0;\n}",
+                  "expectedOutput": "10 -> 20 -> NULL"
+                }
+              ],
+              "revisionNotes": [
+                "Access is O(n) since nodes are non-contiguous",
+                "Insert at head is O(1)",
+                "Always check cur != NULL"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "linked-list",
+              "complexity": {
+                "time": "O(n) search / O(1) head insert",
+                "space": "O(n)"
+              },
+              "interviewQuestions": [
+                {
+                  "question": "Why is Linked Lists (Singly, Doubly & Cycle Detection) essential in production systems?",
+                  "answer": "Linked Lists (Singly, Doubly & Cycle Detection) provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-linked-lists-mcq-1",
+                  "question": "Which statement best describes Linked Lists (Singly, Doubly & Cycle Detection)?",
+                  "options": [
+                    "Linked lists link heap-allocated nodes via next pointers, allowing O(1) insertion/deletion at known positions.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Linked lists link heap-allocated nodes via next pointers, allowing O(1) insertion/deletion at known positions."
+                }
+              ]
+            },
+            {
+              "id": "dsa-stacks-queues",
+              "title": "Stacks, Queues & Circular Queues",
+              "summary": "Stacks enforce LIFO (push/pop) and Queues enforce FIFO (enqueue/dequeue); Circular Queues reuse bounded buffer slots.",
+              "explanation": "A Stack inserts and removes exclusively from top—powering function call frames, expression parsing, and monotonic stack patterns. A Queue inserts at rear and removes at front. A Circular Queue wraps rear = (rear + 1) % capacity to eliminate wasted front space.",
+              "realWorldExample": "CPU call stacks, printer job queues, and ring buffers in audio/network drivers.",
+              "algorithmSteps": [
+                "Check overflow/underflow before push/pop/enqueue/dequeue",
+                "Use modulo arithmetic (idx + 1) % cap in circular buffers",
+                "Track stack invariant for balanced parentheses"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Valid Parentheses with Stack",
+                  "code": "def is_valid(s):\n    st = []\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for ch in s:\n        if ch in \"([{\": st.append(ch)\n        elif not st or st.pop() != pairs.get(ch): return False\n    return not st\nprint(is_valid(\"{[()]}\"), is_valid(\"([)]\"))",
+                  "expectedOutput": "True False"
+                }
+              ],
+              "revisionNotes": [
+                "Stack = LIFO, Queue = FIFO",
+                "Circular Queue full check: (rear + 1) % N == front"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "stack-queue",
+              "complexity": {
+                "time": "O(1) per op",
+                "space": "O(n)"
+              },
+              "relatedProblemId": "prob-valid-parentheses",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Stacks, Queues & Circular Queues essential in production systems?",
+                  "answer": "Stacks, Queues & Circular Queues provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-stacks-queues-mcq-1",
+                  "question": "Which statement best describes Stacks, Queues & Circular Queues?",
+                  "options": [
+                    "Stacks enforce LIFO (push/pop) and Queues enforce FIFO (enqueue/dequeue); Circular Queues reuse bounded buffer slots.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Stacks enforce LIFO (push/pop) and Queues enforce FIFO (enqueue/dequeue); Circular Queues reuse bounded buffer slots."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dsa-unit-2",
+          "unitNumber": 2,
+          "title": "Unit 2: Trees, Graphs, Searching, Sorting & Hashing",
+          "description": "Binary Trees, BST, Traversals, Graphs, BFS & DFS, Searching, Sorting, Hashing, and Recursion.",
+          "topics": [
+            {
+              "id": "dsa-trees-bst",
+              "title": "Trees, Binary Trees, BST & Tree Traversals",
+              "summary": "Hierarchical node structures supporting O(log n) average search in BSTs and Inorder/Preorder/Postorder/Level-Order traversals.",
+              "explanation": "A Binary Tree has at most two children per node. A Binary Search Tree (BST) satisfies left < root < right for every subtree, making Inorder traversal yield sorted order. Preorder serializes trees; Postorder safely deletes subtrees; Level-Order uses a Queue.",
+              "realWorldExample": "Database indexes, compiler Abstract Syntax Trees (AST), and DOM hierarchies.",
+              "algorithmSteps": [
+                "Inorder: Left -> Root -> Right (sorted for BST)",
+                "Preorder: Root -> Left -> Right",
+                "Postorder: Left -> Right -> Root",
+                "Level-Order: BFS queue level by level"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "BST Insert & Inorder Traversal",
+                  "code": "class Node:\n    def __init__(self, v): self.v, self.l, self.r = v, None, None\ndef insert(root, v):\n    if not root: return Node(v)\n    if v < root.v: root.l = insert(root.l, v)\n    else: root.r = insert(root.r, v)\n    return root\ndef inorder(r):\n    if r: inorder(r.l); print(r.v, end=\" \"); inorder(r.r)\nroot = None\nfor x in [8, 3, 10, 1, 6]: root = insert(root, x)\ninorder(root)",
+                  "expectedOutput": "1 3 6 8 10 "
+                }
+              ],
+              "revisionNotes": [
+                "BST Inorder produces ascending order",
+                "Skewed BST degrades to O(n) height"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "trees-graphs",
+              "complexity": {
+                "time": "O(h)",
+                "space": "O(h)"
+              },
+              "interviewQuestions": [
+                {
+                  "question": "Why is Trees, Binary Trees, BST & Tree Traversals essential in production systems?",
+                  "answer": "Trees, Binary Trees, BST & Tree Traversals provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-trees-bst-mcq-1",
+                  "question": "Which statement best describes Trees, Binary Trees, BST & Tree Traversals?",
+                  "options": [
+                    "Hierarchical node structures supporting O(log n) average search in BSTs and Inorder/Preorder/Postorder/Level-Order traversals.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Hierarchical node structures supporting O(log n) average search in BSTs and Inorder/Preorder/Postorder/Level-Order traversals."
+                }
+              ]
+            },
+            {
+              "id": "dsa-graphs-bfs-dfs",
+              "title": "Graphs, BFS & DFS",
+              "summary": "Graphs model arbitrary pairwise relationships; BFS finds shortest unweighted paths via a Queue while DFS explores depth via Stack/Recursion.",
+              "explanation": "Represent sparse graphs with Adjacency Lists (O(V + E) space). Breadth-First Search (BFS) visits nodes layer-by-layer using a Queue and visited set. Depth-First Search (DFS) plunges down paths, enabling cycle detection, connected components, and topological sorting.",
+              "realWorldExample": "Social network friend distance, web crawlers, and dependency resolution in package managers.",
+              "algorithmSteps": [
+                "Initialize visited array/set to prevent infinite cycles",
+                "BFS: enqueue start, mark visited, dequeue and enqueue unvisited neighbors",
+                "DFS: mark visited, recursively visit each unvisited neighbor"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Graph BFS Traversal",
+                  "code": "from collections import deque\ng = {0: [1, 2], 1: [3], 2: [3, 4], 3: [], 4: []}\nq, vis, order = deque([0]), {0}, []\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in g[u]:\n        if v not in vis: vis.add(v); q.append(v)\nprint(*order)",
+                  "expectedOutput": "0 1 2 3 4"
+                }
+              ],
+              "revisionNotes": [
+                "BFS uses Queue -> shortest path in unweighted graphs",
+                "DFS uses Stack/Recursion -> cycle & component detection"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "trees-graphs",
+              "complexity": {
+                "time": "O(V + E)",
+                "space": "O(V)"
+              },
+              "interviewQuestions": [
+                {
+                  "question": "Why is Graphs, BFS & DFS essential in production systems?",
+                  "answer": "Graphs, BFS & DFS provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-graphs-bfs-dfs-mcq-1",
+                  "question": "Which statement best describes Graphs, BFS & DFS?",
+                  "options": [
+                    "Graphs model arbitrary pairwise relationships; BFS finds shortest unweighted paths via a Queue while DFS explores depth via Stack/Recursion.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Graphs model arbitrary pairwise relationships; BFS finds shortest unweighted paths via a Queue while DFS explores depth via Stack/Recursion."
+                }
+              ]
+            },
+            {
+              "id": "dsa-searching-sorting",
+              "title": "Searching & Sorting Algorithms",
+              "summary": "Compare Linear vs Binary Search and O(n^2) sorts (Bubble/Insertion/Selection) vs O(n log n) Merge Sort & Quick Sort.",
+              "explanation": "Binary Search halves sorted arrays in O(log n). Merge Sort divides arrays recursively and merges sorted halves in guaranteed O(n log n) time and O(n) space. Quick Sort partitions around a pivot in O(n log n) average time and O(log n) stack space.",
+              "realWorldExample": "Database query planners, leaderboard rankings, and external disk merges.",
+              "algorithmSteps": [
+                "Divide array at midpoint into left and right halves",
+                "Recursively sort halves",
+                "Merge two sorted halves in linear O(n) pass"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Merge Sort Implementation",
+                  "code": "def merge_sort(a):\n    if len(a) <= 1: return a\n    m = len(a) // 2\n    L, R = merge_sort(a[:m]), merge_sort(a[m:])\n    res, i, j = [], 0, 0\n    while i < len(L) and j < len(R):\n        if L[i] <= R[j]: res.append(L[i]); i += 1\n        else: res.append(R[j]); j += 1\n    return res + L[i:] + R[j:]\nprint(*merge_sort([38, 27, 43, 3, 9, 82, 10]))",
+                  "expectedOutput": "3 9 10 27 38 43 82"
+                }
+              ],
+              "revisionNotes": [
+                "Merge Sort is stable and O(n log n) worst-case",
+                "Quick Sort is in-place average O(n log n)"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "sorting-searching",
+              "complexity": {
+                "time": "O(n log n)",
+                "space": "O(n)"
+              },
+              "relatedProblemId": "prob-merge-sort",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Searching & Sorting Algorithms essential in production systems?",
+                  "answer": "Searching & Sorting Algorithms provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-searching-sorting-mcq-1",
+                  "question": "Which statement best describes Searching & Sorting Algorithms?",
+                  "options": [
+                    "Compare Linear vs Binary Search and O(n^2) sorts (Bubble/Insertion/Selection) vs O(n log n) Merge Sort & Quick Sort.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Compare Linear vs Binary Search and O(n^2) sorts (Bubble/Insertion/Selection) vs O(n log n) Merge Sort & Quick Sort."
+                }
+              ]
+            },
+            {
+              "id": "dsa-hashing-recursion",
+              "title": "Hashing & Recursion",
+              "summary": "Hash tables achieve O(1) average lookup via hash functions and collision resolution; recursion expresses inductive decomposition.",
+              "explanation": "A hash function maps keys to bucket indices. Collisions are resolved via Separate Chaining (linked lists/buckets) or Open Addressing (linear/quadratic probing). Keep load factor alpha = n / m <= 0.75 by rehashing. Recursion solves problems via base cases and recurrence relations.",
+              "realWorldExample": "Two-Sum lookups, caching layers (Redis), and symbol tables in compilers.",
+              "algorithmSteps": [
+                "Compute bucket = hash(key) % capacity",
+                "Handle collision via chaining or probing",
+                "Rehash when load factor crosses threshold"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Two Sum via Hash Map",
+                  "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen: return [seen[target - x], i]\n        seen[x] = i\nprint(two_sum([2, 7, 11, 15], 9))",
+                  "expectedOutput": "[0, 1]"
+                }
+              ],
+              "revisionNotes": [
+                "Hash lookup is O(1) average, O(n) worst-case",
+                "Memoization caches overlapping recursive subproblems"
+              ],
+              "videoDurationSec": 420,
+              "complexity": {
+                "time": "O(1) avg lookup",
+                "space": "O(n)"
+              },
+              "relatedProblemId": "prob-two-sum",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Hashing & Recursion essential in production systems?",
+                  "answer": "Hashing & Recursion provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dsa-hashing-recursion-mcq-1",
+                  "question": "Which statement best describes Hashing & Recursion?",
+                  "options": [
+                    "Hash tables achieve O(1) average lookup via hash functions and collision resolution; recursion expresses inductive decomposition.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Hash tables achieve O(1) average lookup via hash functions and collision resolution; recursion expresses inductive decomposition."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-ads",
+      "slug": "ads",
+      "title": "Advanced Data Structures (ADS)",
+      "shortName": "ADS",
+      "category": "Advanced Algorithms",
+      "description": "Self-balancing trees, disk-optimized B/B+ trees, heaps, tries, segment/Fenwick trees, disjoint sets, shortest paths, MSTs, and advanced hashing.",
+      "objectives": [
+        "Balance height dynamically with AVL and Red-Black rotations",
+        "Understand B-Trees and B+ Trees powering relational database indexes",
+        "Implement Binary Heaps, Priority Queues, Tries, Segment Trees, and Fenwick Trees",
+        "Solve connectivity and weighted graph optimization with DSU, Dijkstra, Prim, and Kruskal"
+      ],
+      "estimatedHours": 36,
+      "imageUrl": "/src/assets/images/academy_dsa_trees_1796142624776.jpg",
+      "units": [
+        {
+          "id": "ads-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Balanced & Disk Trees (AVL, Red-Black, B-Tree, B+ Tree)",
+          "description": "Self-balancing height guarantees and multi-way search trees.",
+          "topics": [
+            {
+              "id": "ads-avl-rbt",
+              "title": "AVL Trees & Red-Black Trees",
+              "summary": "AVL maintains strict balance factor |h(L)-h(R)| <= 1 via LL/RR/LR/RL rotations; Red-Black bounds height <= 2 log2(n+1) with fewer rotations.",
+              "explanation": "Unbalanced BSTs degrade to O(n). AVL trees recompute node heights on insert/delete and restore balance with single (LL, RR) or double (LR, RL) rotations. Red-Black trees enforce 5 color invariants (root black, no two consecutive reds, equal black-height on all root-null paths) used in C++ std::map and Linux CFS scheduler.",
+              "realWorldExample": "In-memory ordered indexes, std::map/TreeMap, and kernel virtual memory area trees.",
+              "algorithmSteps": [
+                "Perform standard BST insertion/deletion",
+                "Walk back up ancestors updating height/color",
+                "Apply LL, RR, LR, or RL rotation when |balance| > 1"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "AVL Right Rotation Step",
+                  "code": "class AVLNode:\n    def __init__(self, k): self.k, self.l, self.r, self.h = k, None, None, 1\ndef height(n): return n.h if n else 0\ndef right_rotate(y):\n    x = y.l; T2 = x.r\n    x.r = y; y.l = T2\n    y.h = 1 + max(height(y.l), height(y.r))\n    x.h = 1 + max(height(x.l), height(x.r))\n    return x\ny = AVLNode(30); y.l = AVLNode(20); y.l.l = AVLNode(10)\ny.l.h = 2; y.h = 3\nroot = right_rotate(y)\nprint(\"New Root:\", root.k, \"Left:\", root.l.k, \"Right:\", root.r.k)",
+                  "expectedOutput": "New Root: 20 Left: 10 Right: 30"
+                }
+              ],
+              "revisionNotes": [
+                "AVL: stricter balance -> faster lookups",
+                "Red-Black: max 2 rotations on insert -> faster writes"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "trees-graphs",
+              "complexity": {
+                "time": "O(log n) search/insert/delete",
+                "space": "O(n)"
+              },
+              "interviewQuestions": [
+                {
+                  "question": "Why is AVL Trees & Red-Black Trees essential in production systems?",
+                  "answer": "AVL Trees & Red-Black Trees provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "ads-avl-rbt-mcq-1",
+                  "question": "Which statement best describes AVL Trees & Red-Black Trees?",
+                  "options": [
+                    "AVL maintains strict balance factor |h(L)-h(R)| <= 1 via LL/RR/LR/RL rotations; Red-Black bounds height <= 2 log2(n+1) with fewer rotations.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "AVL maintains strict balance factor |h(L)-h(R)| <= 1 via LL/RR/LR/RL rotations; Red-Black bounds height <= 2 log2(n+1) with fewer rotations."
+                }
+              ]
+            },
+            {
+              "id": "ads-btrees",
+              "title": "B-Trees & B+ Trees",
+              "summary": "High-branching multi-way balanced trees minimize disk I/O blocks; B+ Trees link all records in sequential leaf pages.",
+              "explanation": "A B-Tree of order m stores up to m-1 keys per node so tree height stays shallow (3-4 levels for millions of rows). In B+ Trees, internal nodes hold routing keys only while all actual data pointers reside in a doubly-linked leaf layer, enabling rapid range scans.",
+              "realWorldExample": "PostgreSQL, MySQL InnoDB, and NTFS/ext4 filesystems index records with B+ Trees.",
+              "algorithmSteps": [
+                "Search keys inside node (binary search) to pick child pointer",
+                "Split full node of m-1 keys and promote median key upward on insert",
+                "Scan B+ leaf linked list sequentially for WHERE x BETWEEN a AND b"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "B-Tree Node Key Search Simulation",
+                  "code": "def find_child_index(keys, target):\n    i = 0\n    while i < len(keys) and target > keys[i]: i += 1\n    return i\nprint(\"Child branch for 27 in [10, 20, 30]:\", find_child_index([10, 20, 30], 27))",
+                  "expectedOutput": "Child branch for 27 in [10, 20, 30]: 2"
+                }
+              ],
+              "revisionNotes": [
+                "B-Tree stores data in internal & leaf nodes",
+                "B+ Tree stores data only in linked leaves for O(log_m N + k) range scans"
+              ],
+              "videoDurationSec": 420,
+              "complexity": {
+                "time": "O(log_m n)",
+                "space": "O(n)"
+              },
+              "interviewQuestions": [
+                {
+                  "question": "Why is B-Trees & B+ Trees essential in production systems?",
+                  "answer": "B-Trees & B+ Trees provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "ads-btrees-mcq-1",
+                  "question": "Which statement best describes B-Trees & B+ Trees?",
+                  "options": [
+                    "High-branching multi-way balanced trees minimize disk I/O blocks; B+ Trees link all records in sequential leaf pages.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "High-branching multi-way balanced trees minimize disk I/O blocks; B+ Trees link all records in sequential leaf pages."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ads-unit-2",
+          "unitNumber": 2,
+          "title": "Unit 2: Heaps, Tries, Range Trees, DSU & Graph Optimization",
+          "description": "Min/Max Heaps, Priority Queues, Tries, Segment Trees, Fenwick Trees, DSU, Dijkstra, Prim, Kruskal, Advanced Hashing.",
+          "topics": [
+            {
+              "id": "ads-heaps-pq",
+              "title": "Binary Heaps (Min/Max) & Priority Queues",
+              "summary": "Array-backed complete binary trees maintaining parent <= children (Min Heap) for O(1) peek and O(log n) extract.",
+              "explanation": "In a 0-indexed heap array, node i has left child 2i+1, right child 2i+2, and parent (i-1)//2. Sift-up restores order after insertion; heapify/sift-down restores order after extracting the min/max root. Building a heap from an array takes O(n) bottom-up.",
+              "realWorldExample": "OS task schedulers, Dijkstra's shortest path queue, and Top-K streaming analytics.",
+              "algorithmSteps": [
+                "Insert at end of array and bubble up while violating heap property",
+                "Pop root by swapping with last element and sifting down",
+                "Use heapq / priority_queue in competitive coding"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Min Heap Priority Queue",
+                  "code": "import heapq\npq = [15, 3, 22, 8, 1]\nheapq.heapify(pq)\nprint(\"Min:\", heapq.heappop(pq), \"Next:\", heapq.heappop(pq))",
+                  "expectedOutput": "Min: 1 Next: 3"
+                }
+              ],
+              "revisionNotes": [
+                "Build heap takes O(n), not O(n log n)",
+                "Extract min/max takes O(log n)"
+              ],
+              "videoDurationSec": 420,
+              "complexity": {
+                "time": "O(log n) push/pop",
+                "space": "O(n)"
+              },
+              "relatedProblemId": "prob-kth-smallest",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Binary Heaps (Min/Max) & Priority Queues essential in production systems?",
+                  "answer": "Binary Heaps (Min/Max) & Priority Queues provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "ads-heaps-pq-mcq-1",
+                  "question": "Which statement best describes Binary Heaps (Min/Max) & Priority Queues?",
+                  "options": [
+                    "Array-backed complete binary trees maintaining parent <= children (Min Heap) for O(1) peek and O(log n) extract.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Array-backed complete binary trees maintaining parent <= children (Min Heap) for O(1) peek and O(log n) extract."
+                }
+              ]
+            },
+            {
+              "id": "ads-tries-segtree-fenwick",
+              "title": "Tries, Segment Trees & Fenwick (BIT) Trees",
+              "summary": "Tries index strings by character prefix in O(L); Segment & Fenwick trees answer range queries and point updates in O(log n).",
+              "explanation": "A Trie stores shared prefixes once, making autocomplete and IP longest-prefix matching O(word_length). A Segment Tree splits [0..n-1] recursively into halves to support arbitrary associative range queries (min/max/sum/gcd) + lazy range updates. A Fenwick Tree (Binary Indexed Tree) uses i & -i bit tricks for compact prefix sums.",
+              "realWorldExample": "Search engine autocomplete (Tries) and real-time time-series range aggregations (Segment/Fenwick).",
+              "algorithmSteps": [
+                "Trie: walk/create child node per character, mark isEnd at terminal",
+                "Segment Tree: build O(n), query overlapping ranges in O(log n)",
+                "Fenwick Tree: update via idx += idx & -idx, query via idx -= idx & -idx"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Trie Prefix Search",
+                  "code": "class TrieNode:\n    def __init__(self): self.ch, self.end = {}, False\nroot = TrieNode()\nfor w in [\"learn\", \"learnora\", \"lead\"]:\n    cur = root\n    for c in w: cur = cur.ch.setdefault(c, TrieNode())\n    cur.end = True\ndef starts_with(p):\n    cur = root\n    for c in p:\n        if c not in cur.ch: return False\n        cur = cur.ch[c]\n    return True\nprint(starts_with(\"lear\"), starts_with(\"algo\"))",
+                  "expectedOutput": "True False"
+                }
+              ],
+              "revisionNotes": [
+                "Trie lookup depends only on key length L",
+                "Segment Tree requires 4*n array size",
+                "Fenwick uses n+1 array size"
+              ],
+              "videoDurationSec": 420,
+              "complexity": {
+                "time": "O(log n) range / O(L) trie",
+                "space": "O(n)"
+              },
+              "relatedProblemId": "prob-segment-tree-sum",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Tries, Segment Trees & Fenwick (BIT) Trees essential in production systems?",
+                  "answer": "Tries, Segment Trees & Fenwick (BIT) Trees provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "ads-tries-segtree-fenwick-mcq-1",
+                  "question": "Which statement best describes Tries, Segment Trees & Fenwick (BIT) Trees?",
+                  "options": [
+                    "Tries index strings by character prefix in O(L); Segment & Fenwick trees answer range queries and point updates in O(log n).",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Tries index strings by character prefix in O(L); Segment & Fenwick trees answer range queries and point updates in O(log n)."
+                }
+              ]
+            },
+            {
+              "id": "ads-dsu-graphs-hashing",
+              "title": "Disjoint Set Union, Dijkstra, Prim, Kruskal & Advanced Hashing",
+              "summary": "DSU tracks dynamic components in near-O(1); Dijkstra solves non-negative shortest paths; Prim/Kruskal build Minimum Spanning Trees.",
+              "explanation": "DSU with Path Compression + Union by Rank achieves O(alpha(n)) amortized time. Kruskal sorts edges and adds non-cyclic ones via DSU; Prim grows MST greedily using a Min-Heap. Dijkstra relaxes outgoing edges from the nearest unvisited vertex. Advanced Hashing adds Cuckoo Hashing, Consistent Hashing (distributed rings), and Bloom Filters.",
+              "realWorldExample": "GPS navigation routing (Dijkstra), fiber network cabling (MST), and distributed caches (Consistent Hashing).",
+              "algorithmSteps": [
+                "DSU: find(x) compresses parent pointers toward root",
+                "Dijkstra: pop min-dist vertex u from min-heap, relax dist[v] > dist[u] + w",
+                "Kruskal: sort E edges, union(u, v) if find(u) != find(v)"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "DSU with Path Compression",
+                  "code": "p = list(range(5))\ndef find(x):\n    if p[x] != x: p[x] = find(p[x])\n    return p[x]\ndef union(a, b):\n    ra, rb = find(a), find(b)\n    if ra != rb: p[rb] = ra\nunion(0, 1); union(1, 2); union(3, 4)\nprint(find(0) == find(2), find(0) == find(4))",
+                  "expectedOutput": "True False"
+                }
+              ],
+              "revisionNotes": [
+                "Dijkstra fails with negative edge weights (use Bellman-Ford)",
+                "Consistent hashing minimizes key remapping when nodes join/leave"
+              ],
+              "videoDurationSec": 420,
+              "visualizerType": "trees-graphs",
+              "complexity": {
+                "time": "O((V+E) log V) Dijkstra / O(E log E) Kruskal",
+                "space": "O(V+E)"
+              },
+              "relatedProblemId": "prob-dijkstra",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Disjoint Set Union, Dijkstra, Prim, Kruskal & Advanced Hashing essential in production systems?",
+                  "answer": "Disjoint Set Union, Dijkstra, Prim, Kruskal & Advanced Hashing provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "ads-dsu-graphs-hashing-mcq-1",
+                  "question": "Which statement best describes Disjoint Set Union, Dijkstra, Prim, Kruskal & Advanced Hashing?",
+                  "options": [
+                    "DSU tracks dynamic components in near-O(1); Dijkstra solves non-negative shortest paths; Prim/Kruskal build Minimum Spanning Trees.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "DSU tracks dynamic components in near-O(1); Dijkstra solves non-negative shortest paths; Prim/Kruskal build Minimum Spanning Trees."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-python",
+      "slug": "python",
+      "title": "Python Engineering",
+      "shortName": "Python",
+      "category": "General & Data",
+      "description": "Clean Pythonic syntax, built-in collections, comprehensions, OOP, decorators, and algorithmic scripting.",
+      "objectives": [
+        "Write idiomatic Python 3",
+        "Use lists, dicts, sets, and tuples effectively",
+        "Build modular OOP classes and generators"
+      ],
+      "estimatedHours": 22,
+      "units": [
+        {
+          "id": "py-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Python Core & Collections",
+          "description": "Variables, slicing, comprehensions, dictionaries, and functions.",
+          "topics": [
+            {
+              "id": "py-u1-collections",
+              "title": "Lists, Tuples, Sets, Dictionaries & Comprehensions",
+              "summary": "Python collections provide dynamic arrays (list), hash maps (dict), unique sets, and immutable tuples.",
+              "explanation": "List and dictionary comprehensions express map/filter transformations concisely while keeping O(1) hash lookups for sets and dicts.",
+              "realWorldExample": "ETL scripts and REST backends transform JSON payloads using comprehensions and dict lookups.",
+              "algorithmSteps": [
+                "Prefer sets for O(1) membership tests",
+                "Use enumerate() and zip() over manual index loops"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Comprehension & Frequency Dict",
+                  "code": "words = [\"code\", \"dsa\", \"code\", \"python\"]\nfreq = {w: words.count(w) for w in set(words)}\nprint(sorted(freq.items()))",
+                  "expectedOutput": "[('code', 2), ('dsa', 1), ('python', 1)]"
+                }
+              ],
+              "revisionNotes": [
+                "dict and set use hash tables",
+                "tuple is hashable if its elements are immutable"
+              ],
+              "videoDurationSec": 420,
+              "relatedProblemId": "prob-two-sum",
+              "interviewQuestions": [
+                {
+                  "question": "Why is Lists, Tuples, Sets, Dictionaries & Comprehensions essential in production systems?",
+                  "answer": "Lists, Tuples, Sets, Dictionaries & Comprehensions provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "py-u1-collections-mcq-1",
+                  "question": "Which statement best describes Lists, Tuples, Sets, Dictionaries & Comprehensions?",
+                  "options": [
+                    "Python collections provide dynamic arrays (list), hash maps (dict), unique sets, and immutable tuples.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Python collections provide dynamic arrays (list), hash maps (dict), unique sets, and immutable tuples."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-java",
+      "slug": "java",
+      "title": "Java & Object-Oriented Systems",
+      "shortName": "Java",
+      "category": "Enterprise & OOP",
+      "description": "JVM architecture, OOP pillars, Collections Framework, Generics, Exceptions, and Streams.",
+      "objectives": [
+        "Master encapsulation, inheritance, polymorphism, and interfaces",
+        "Use ArrayList, HashMap, TreeMap, and PriorityQueue",
+        "Handle checked/unchecked exceptions safely"
+      ],
+      "estimatedHours": 30,
+      "units": [
+        {
+          "id": "java-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: OOP & Java Collections",
+          "description": "Classes, interfaces, generics, and Collections Framework.",
+          "topics": [
+            {
+              "id": "java-u1-oop",
+              "title": "Classes, Interfaces & Collections Framework",
+              "summary": "Java enforces strong static typing with JVM bytecode portability and a rich Collections API.",
+              "explanation": "Program to interfaces (List, Map, Set) rather than concrete implementations so HashMap/TreeMap or ArrayList/LinkedList can be swapped cleanly.",
+              "realWorldExample": "Enterprise microservices and Android apps rely on Java Collections and Streams.",
+              "algorithmSteps": [
+                "Program to interfaces",
+                "Override equals() and hashCode() together for HashMap keys"
+              ],
+              "codeExamples": [
+                {
+                  "language": "java",
+                  "title": "Java ArrayList & Stream Sum",
+                  "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    List<Integer> nums = Arrays.asList(2, 4, 6, 8);\n    int sum = nums.stream().mapToInt(Integer::intValue).sum();\n    System.out.println(\"Sum=\" + sum);\n  }\n}",
+                  "expectedOutput": "Sum=20"
+                }
+              ],
+              "revisionNotes": [
+                "Always override hashCode when overriding equals",
+                "Use StringBuilder inside loops"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is Classes, Interfaces & Collections Framework essential in production systems?",
+                  "answer": "Classes, Interfaces & Collections Framework provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "java-u1-oop-mcq-1",
+                  "question": "Which statement best describes Classes, Interfaces & Collections Framework?",
+                  "options": [
+                    "Java enforces strong static typing with JVM bytecode portability and a rich Collections API.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Java enforces strong static typing with JVM bytecode portability and a rich Collections API."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-cpp",
+      "slug": "cpp",
+      "title": "Modern C++ & STL",
+      "shortName": "C++",
+      "category": "Systems & Competitive",
+      "description": "References, RAII memory safety, classes, templates, and the Standard Template Library (STL).",
+      "objectives": [
+        "Master vector, map, unordered_map, set, and algorithm headers",
+        "Use references and smart pointers safely",
+        "Write competitive programming solutions in C++"
+      ],
+      "estimatedHours": 30,
+      "units": [
+        {
+          "id": "cpp-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: C++ STL & References",
+          "description": "Vectors, iterators, std::sort, maps, and references.",
+          "topics": [
+            {
+              "id": "cpp-u1-stl",
+              "title": "STL Containers, Iterators & Algorithms",
+              "summary": "The C++ STL delivers zero-overhead generic containers (vector, set, map) and O(n log n) std::sort.",
+              "explanation": "Pass large containers by const reference (const vector<int>&) to avoid O(n) copies, and use auto iterators with <algorithm> functions like sort, lower_bound, and binary_search.",
+              "realWorldExample": "High-frequency trading engines and game engines run C++ for deterministic latency.",
+              "algorithmSteps": [
+                "Pass containers by const&",
+                "Use std::sort(v.begin(), v.end()) and std::lower_bound"
+              ],
+              "codeExamples": [
+                {
+                  "language": "cpp",
+                  "title": "C++ Vector Sort & Lower Bound",
+                  "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    vector<int> v = {40, 10, 30, 20};\n    sort(v.begin(), v.end());\n    for (int x : v) cout << x << \" \";\n    return 0;\n}",
+                  "expectedOutput": "10 20 30 40 "
+                }
+              ],
+              "revisionNotes": [
+                "std::vector grows geometrically (amortized O(1) push_back)",
+                "unordered_map is O(1) avg, map is O(log n)"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is STL Containers, Iterators & Algorithms essential in production systems?",
+                  "answer": "STL Containers, Iterators & Algorithms provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "cpp-u1-stl-mcq-1",
+                  "question": "Which statement best describes STL Containers, Iterators & Algorithms?",
+                  "options": [
+                    "The C++ STL delivers zero-overhead generic containers (vector, set, map) and O(n log n) std::sort.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "The C++ STL delivers zero-overhead generic containers (vector, set, map) and O(n log n) std::sort."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-js",
+      "slug": "javascript",
+      "title": "Modern JavaScript (ES6+)",
+      "shortName": "JavaScript",
+      "category": "Web & Async",
+      "description": "Closures, prototypes, Event Loop, Promises, async/await, and functional array pipelines.",
+      "objectives": [
+        "Understand lexical scope, closures, and this binding",
+        "Master the Event Loop, microtasks, and async/await",
+        "Use map, filter, reduce, Set, and Map cleanly"
+      ],
+      "estimatedHours": 24,
+      "units": [
+        {
+          "id": "js-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Closures & Async Event Loop",
+          "description": "Lexical closures, Promises, and non-blocking execution.",
+          "topics": [
+            {
+              "id": "js-u1-async",
+              "title": "Closures, Promises & Event Loop",
+              "summary": "Closures retain lexical outer variables; Promises schedule microtasks ahead of macrotask timers.",
+              "explanation": "JavaScript runs on a single main call stack paired with a microtask queue (Promise callbacks) and task queue (setTimeout). Understanding execution order prevents race conditions in UI and Node.js services.",
+              "realWorldExample": "Interactive web apps, React state hooks, and Express API handlers depend on closures and async/await.",
+              "algorithmSteps": [
+                "Use async/await with try/catch for readable Promise chains",
+                "Remember Promise.all runs independent async calls concurrently"
+              ],
+              "codeExamples": [
+                {
+                  "language": "javascript",
+                  "title": "Closure Counter & Array Pipeline",
+                  "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next(), [1, 2, 3].reduce((a, b) => a + b, 0));",
+                  "expectedOutput": "1 2 6"
+                }
+              ],
+              "revisionNotes": [
+                "Microtasks drain before next macrotask",
+                "const prevents reassignment, not object mutation"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is Closures, Promises & Event Loop essential in production systems?",
+                  "answer": "Closures, Promises & Event Loop provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "js-u1-async-mcq-1",
+                  "question": "Which statement best describes Closures, Promises & Event Loop?",
+                  "options": [
+                    "Closures retain lexical outer variables; Promises schedule microtasks ahead of macrotask timers.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Closures retain lexical outer variables; Promises schedule microtasks ahead of macrotask timers."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-web",
+      "slug": "web-development",
+      "title": "Full-Stack Web Development",
+      "shortName": "Web Dev",
+      "category": "Full-Stack",
+      "description": "Semantic HTML5, responsive CSS Grid/Flexbox, React state architecture, REST APIs, and security.",
+      "objectives": [
+        "Build accessible semantic UIs",
+        "Design RESTful Express backends with JWT auth",
+        "Validate inputs and prevent XSS/CSRF"
+      ],
+      "estimatedHours": 32,
+      "units": [
+        {
+          "id": "web-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Frontend Architecture & REST APIs",
+          "description": "HTTP semantics, component composition, and secure API design.",
+          "topics": [
+            {
+              "id": "web-u1-rest",
+              "title": "RESTful APIs, Status Codes & Web Security",
+              "summary": "REST organizes resources over HTTP verbs (GET, POST, PUT, DELETE) with explicit status codes and server-side validation.",
+              "explanation": "Never trust client inputs—validate schemas on the server, hash passwords with bcrypt, verify JWT signatures, and escape rendered content automatically via React.",
+              "realWorldExample": "Every SaaS dashboard and e-commerce backend communicates through structured JSON REST contracts.",
+              "algorithmSteps": [
+                "Return 200/201 for success, 400 for validation errors, 401/403 for auth failures",
+                "Keep secrets strictly on server"
+              ],
+              "codeExamples": [
+                {
+                  "language": "javascript",
+                  "title": "Express Input Validation Pattern",
+                  "code": "const payload = { title: \"DSA\", hours: 40 };\nconst valid = typeof payload.title === \"string\" && payload.hours > 0;\nconsole.log(\"Valid REST payload:\", valid);",
+                  "expectedOutput": "Valid REST payload: true"
+                }
+              ],
+              "revisionNotes": [
+                "GET is idempotent and safe",
+                "Use parameterized queries and strict schema validation"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is RESTful APIs, Status Codes & Web Security essential in production systems?",
+                  "answer": "RESTful APIs, Status Codes & Web Security provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "web-u1-rest-mcq-1",
+                  "question": "Which statement best describes RESTful APIs, Status Codes & Web Security?",
+                  "options": [
+                    "REST organizes resources over HTTP verbs (GET, POST, PUT, DELETE) with explicit status codes and server-side validation.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "REST organizes resources over HTTP verbs (GET, POST, PUT, DELETE) with explicit status codes and server-side validation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-dbms",
+      "slug": "dbms",
+      "title": "Database Management Systems (DBMS)",
+      "shortName": "DBMS",
+      "category": "Data & Storage",
+      "description": "ER modeling, normalization (1NF–BCNF), SQL joins & indexing, B+ Tree storage, and ACID transactions.",
+      "objectives": [
+        "Eliminate anomalies via 1NF, 2NF, 3NF, and BCNF",
+        "Write optimal SQL JOIN, GROUP BY, and subquery clauses",
+        "Understand ACID isolation levels and MVCC locking"
+      ],
+      "estimatedHours": 26,
+      "units": [
+        {
+          "id": "dbms-unit-1",
+          "unitNumber": 1,
+          "title": "Unit 1: Normalization, SQL & ACID Transactions",
+          "description": "Schema normalization, indexing, and transaction concurrency.",
+          "topics": [
+            {
+              "id": "dbms-u1-acid",
+              "title": "Normalization (1NF–BCNF) & ACID Properties",
+              "summary": "Normalization removes update/delete anomalies; ACID guarantees Atomicity, Consistency, Isolation, and Durability.",
+              "explanation": "1NF enforces atomic attributes; 2NF removes partial dependencies on composite keys; 3NF removes transitive dependencies; BCNF ensures every determinant is a candidate key. Transactions maintain ACID using write-ahead logs (WAL) and 2-Phase Locking / MVCC.",
+              "realWorldExample": "Banking ledgers and course enrollment systems require atomic commits so partial writes never corrupt balances.",
+              "algorithmSteps": [
+                "Identify functional dependencies X -> Y",
+                "Decompose losslessly while preserving dependencies",
+                "Index foreign keys and high-selectivity WHERE columns"
+              ],
+              "codeExamples": [
+                {
+                  "language": "python",
+                  "title": "Functional Dependency Closure Check",
+                  "code": "fds = [(\"A\", \"B\"), (\"B\", \"C\")]\nclosure = {\"A\"}\nchanged = True\nwhile changed:\n    changed = False\n    for l, r in fds:\n        if set(l).issubset(closure) and r not in closure:\n            closure.add(r); changed = True\nprint(\"A+ =\", sorted(closure))",
+                  "expectedOutput": "A+ = ['A', 'B', 'C']"
+                }
+              ],
+              "revisionNotes": [
+                "BCNF is strictly stronger than 3NF",
+                "Write-Ahead Logging ensures Durability & Atomicity"
+              ],
+              "videoDurationSec": 420,
+              "interviewQuestions": [
+                {
+                  "question": "Why is Normalization (1NF–BCNF) & ACID Properties essential in production systems?",
+                  "answer": "Normalization (1NF–BCNF) & ACID Properties provides predictable execution behavior, clear memory or logic guarantees, and forms the building block for higher-level abstractions."
+                }
+              ],
+              "mcqs": [
+                {
+                  "id": "dbms-u1-acid-mcq-1",
+                  "question": "Which statement best describes Normalization (1NF–BCNF) & ACID Properties?",
+                  "options": [
+                    "Normalization removes update/delete anomalies; ACID guarantees Atomicity, Consistency, Isolation, and Durability.",
+                    "It bypasses compiler type checking completely.",
+                    "It only runs inside browser CSS engines.",
+                    "It eliminates the need for main memory."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Normalization removes update/delete anomalies; ACID guarantees Atomicity, Consistency, Isolation, and Durability."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "marathons": [
+    {
+      "id": "mar-c-complete",
+      "subjectSlug": "c-programming",
+      "subjectName": "C Programming",
+      "title": "Complete C Programming Marathon (Units 1–5 + Patterns + Output)",
+      "marathonType": "Full Subject",
+      "totalDurationSec": 5400,
+      "description": "End-to-end C revision covering fundamentals, loops, arrays, pointers, structures, pattern programs, and tricky output questions.",
+      "chapters": [
+        {
+          "id": "mar-c-ch1",
+          "title": "Unit 1–2: Fundamentals, Operators & Control Flow",
+          "timestampLabel": "00:00",
+          "startSec": 0,
+          "durationSec": 900,
+          "summary": "Data types, operator precedence, short-circuit evaluation, switch-case, and loop invariants.",
+          "keyTakeaways": [
+            "Integer division vs cast division",
+            "Switch fall-through rules",
+            "for vs while vs do-while"
+          ],
+          "codeSnippet": "int x = 5; printf(\"%d %d\", x++, ++x); // Avoid unsequenced modification!",
+          "visualizerType": "loops"
+        },
+        {
+          "id": "mar-c-ch2",
+          "title": "Pattern Programs Marathon (Pyramids & Hollow Shapes)",
+          "timestampLabel": "15:00",
+          "startSec": 900,
+          "durationSec": 900,
+          "summary": "Deriving outer row loops and inner space/star column formulas systematically.",
+          "keyTakeaways": [
+            "Map row i to space count (n - i) and star count (2*i - 1)",
+            "Dry-run i = 1, 2, n"
+          ],
+          "codeSnippet": "for(int i=1;i<=n;i++){ for(int s=0;s<n-i;s++) printf(\" \"); for(int k=0;k<2*i-1;k++) printf(\"*\"); printf(\"\\n\"); }",
+          "visualizerType": "loops",
+          "relatedProblemId": "prob-pattern-pyramid"
+        },
+        {
+          "id": "mar-c-ch3",
+          "title": "Unit 3–4: Arrays, Strings & Pointer Arithmetic",
+          "timestampLabel": "30:00",
+          "startSec": 1800,
+          "durationSec": 1200,
+          "summary": "How arr[i] maps to *(arr + i), pointer dereferencing, and null-terminated string algorithms.",
+          "keyTakeaways": [
+            "Array decay to pointer",
+            "Swap via int *a, int *b",
+            "strlen vs sizeof"
+          ],
+          "codeSnippet": "int a[] = {10, 20, 30}; int *p = a; printf(\"%d\", *(p + 2)); // 30",
+          "visualizerType": "pointers",
+          "relatedProblemId": "prob-pointer-sum"
+        },
+        {
+          "id": "mar-c-ch4",
+          "title": "Unit 5 & Output Questions + MCQ Sprint",
+          "timestampLabel": "50:00",
+          "startSec": 3000,
+          "durationSec": 2400,
+          "summary": "Struct alignment, union overlays, malloc/free lifecycle, and classic C output traps.",
+          "keyTakeaways": [
+            "Always check malloc != NULL",
+            "fclose every FILE* handle",
+            "Static variables persist across calls"
+          ],
+          "codeSnippet": "static int count = 0; count++; // retains value across function invocations",
+          "visualizerType": "pointers"
+        }
+      ]
+    },
+    {
+      "id": "mar-dsa-complete",
+      "subjectSlug": "dsa",
+      "subjectName": "DSA",
+      "title": "Complete DSA Marathon: Complexity to Graphs",
+      "marathonType": "Full Subject",
+      "totalDurationSec": 6300,
+      "description": "Intensive walkthrough of Big O, Arrays, Linked Lists, Stacks/Queues, Trees, Graphs, and Sorting.",
+      "chapters": [
+        {
+          "id": "mar-dsa-ch1",
+          "title": "Complexity Analysis & Arrays / Strings",
+          "timestampLabel": "00:00",
+          "startSec": 0,
+          "durationSec": 1200,
+          "summary": "Solving recurrence relations, Big O bounds, two-pointer scans, and prefix sums.",
+          "keyTakeaways": [
+            "Halving -> O(log n)",
+            "Nested independent loops -> O(n*m)"
+          ],
+          "visualizerType": "arrays",
+          "relatedProblemId": "prob-reverse-array"
+        },
+        {
+          "id": "mar-dsa-ch2",
+          "title": "Linked Lists, Stacks & Circular Queues",
+          "timestampLabel": "20:00",
+          "startSec": 1200,
+          "durationSec": 1500,
+          "summary": "Reversing linked lists in-place, cycle detection, monotonic stacks, and circular buffer math.",
+          "keyTakeaways": [
+            "prev/curr/next 3-pointer reversal",
+            "(rear + 1) % cap wrap-around"
+          ],
+          "visualizerType": "linked-list",
+          "relatedProblemId": "prob-valid-parentheses"
+        },
+        {
+          "id": "mar-dsa-ch3",
+          "title": "Trees, BST Traversals & Graphs (BFS/DFS)",
+          "timestampLabel": "45:00",
+          "startSec": 2700,
+          "durationSec": 1800,
+          "summary": "Recursive vs iterative traversals, BST insertion/deletion, BFS level order, and DFS cycle checks.",
+          "keyTakeaways": [
+            "BFS -> shortest path unweighted",
+            "Inorder BST -> sorted output"
+          ],
+          "visualizerType": "trees-graphs"
+        },
+        {
+          "id": "mar-dsa-ch4",
+          "title": "Searching, Merge Sort & Quick Sort",
+          "timestampLabel": "75:00",
+          "startSec": 4500,
+          "durationSec": 1800,
+          "summary": "Binary search invariants, divide-and-conquer merges, and partition stability.",
+          "keyTakeaways": [
+            "mid = lo + (hi - lo) / 2 avoids overflow",
+            "Merge Sort is O(n log n) guaranteed"
+          ],
+          "visualizerType": "sorting-searching",
+          "relatedProblemId": "prob-merge-sort"
+        }
+      ]
+    },
+    {
+      "id": "mar-ads-complete",
+      "subjectSlug": "ads",
+      "subjectName": "ADS",
+      "title": "Advanced Data Structures Marathon: AVL, B-Trees, Tries & Graphs",
+      "marathonType": "Important Topics",
+      "totalDurationSec": 4800,
+      "description": "Master rotations in AVL/Red-Black trees, B-Tree splits, Min/Max Heaps, Tries, Segment Trees, and Dijkstra/MST.",
+      "chapters": [
+        {
+          "id": "mar-ads-ch1",
+          "title": "AVL Rotations, Red-Black & B-Trees",
+          "timestampLabel": "00:00",
+          "startSec": 0,
+          "durationSec": 1500,
+          "summary": "Identifying LL, RR, LR, RL imbalances and tracing B-Tree node splits.",
+          "keyTakeaways": [
+            "LR = Left Rotate child, then Right Rotate root",
+            "B+ Tree links all leaf pages"
+          ],
+          "visualizerType": "trees-graphs"
+        },
+        {
+          "id": "mar-ads-ch2",
+          "title": "Heaps, Tries & Segment / Fenwick Trees",
+          "timestampLabel": "25:00",
+          "startSec": 1500,
+          "durationSec": 1650,
+          "summary": "Heapify in O(n), Trie prefix matching, and O(log n) range sum queries.",
+          "keyTakeaways": [
+            "Parent(i) = (i-1)/2",
+            "Segment Tree size <= 4*n"
+          ],
+          "visualizerType": "trees-graphs",
+          "relatedProblemId": "prob-segment-tree-sum"
+        },
+        {
+          "id": "mar-ads-ch3",
+          "title": "DSU, Dijkstra, Prim & Kruskal Marathon",
+          "timestampLabel": "52:30",
+          "startSec": 3150,
+          "durationSec": 1650,
+          "summary": "Greedy MST construction vs shortest-path relaxation with priority queues.",
+          "keyTakeaways": [
+            "Kruskal sorts edges + DSU",
+            "Dijkstra requires non-negative edge weights"
+          ],
+          "visualizerType": "trees-graphs",
+          "relatedProblemId": "prob-dijkstra"
+        }
+      ]
+    },
+    {
+      "id": "mar-exam-last-minute",
+      "subjectSlug": "c-programming",
+      "subjectName": "C Programming",
+      "title": "Last-Minute Examination Preparation Marathon",
+      "marathonType": "Last-Minute Revision",
+      "totalDurationSec": 2700,
+      "description": "High-yield rapid recap of common C debugging pitfalls, pointer output questions, and file I/O.",
+      "chapters": [
+        {
+          "id": "mar-lm-ch1",
+          "title": "Top 10 C Compilation & Pointer Traps",
+          "timestampLabel": "00:00",
+          "startSec": 0,
+          "durationSec": 1350,
+          "summary": "Dangling pointers, missing null terminators, and semicolon-after-for bugs.",
+          "keyTakeaways": [
+            "for(i=0;i<5;i++); executes empty body",
+            "Use strncpy/snprintf safely"
+          ],
+          "visualizerType": "pointers"
+        },
+        {
+          "id": "mar-lm-ch2",
+          "title": "Important C Programs Walkthrough",
+          "timestampLabel": "22:30",
+          "startSec": 1350,
+          "durationSec": 1350,
+          "summary": "Matrix multiplication, recursive factorial/fibonacci, palindrome strings, and struct sorting.",
+          "keyTakeaways": [
+            "Trace base cases first",
+            "Verify array bounds 0..n-1"
+          ],
+          "visualizerType": "arrays",
+          "relatedProblemId": "prob-palindrome-string"
+        }
+      ]
+    }
+  ],
+  "importantTopics": [
+    {
+      "id": "imp-pointers-memory",
+      "subjectSlug": "c-programming",
+      "subjectName": "C Programming",
+      "tier": "Must Learn",
+      "title": "Pointers, Dereferencing & Dynamic Heap Allocation",
+      "definitions": [
+        {
+          "term": "Pointer",
+          "definition": "A variable whose value is the memory address of another variable."
+        },
+        {
+          "term": "Dangling Pointer",
+          "definition": "A pointer referencing memory that has already been freed via free()."
+        }
+      ],
+      "explanation": "Understanding how & (address-of), * (dereference), pointer arithmetic, and malloc/free interact with stack vs heap memory is the cornerstone of C programming.",
+      "algorithm": [
+        "Declare pointer matching target type: int *ptr = &val;",
+        "For dynamic arrays, allocate bytes: ptr = malloc(n * sizeof(int));",
+        "Guard against NULL return before indexing ptr[i].",
+        "Release memory with free(ptr); ptr = NULL;."
+      ],
+      "diagramType": "pointers",
+      "exampleProgram": {
+        "language": "c",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int *p = (int*)malloc(2 * sizeof(int));\n    if (!p) return 1;\n    p[0] = 42; p[1] = 84;\n    printf(\"%d %d\\n\", *p, *(p + 1));\n    free(p);\n    return 0;\n}",
+        "output": "42 84"
+      },
+      "revisionNotes": [
+        "sizeof(ptr) is always pointer width (8 bytes on 64-bit), regardless of pointee type.",
+        "*(arr + i) is identical to arr[i]."
+      ],
+      "verifiedPracticeNote": "Commonly tested in university C practicals and systems interviews through pointer-swap and heap-array tracing questions.",
+      "mcqs": [
+        {
+          "id": "imp-mcq-1",
+          "question": "If int *p points to address 0x1000 and sizeof(int) == 4, what is p + 3?",
+          "options": [
+            "0x1003",
+            "0x100C",
+            "0x1004",
+            "0x1012"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pointer arithmetic scales by sizeof(int): 0x1000 + 3 * 4 = 0x1000 + 12 = 0x100C."
+        }
+      ],
+      "relatedProblemId": "prob-pointer-sum"
+    },
+    {
+      "id": "imp-merge-sort-complexity",
+      "subjectSlug": "dsa",
+      "subjectName": "DSA",
+      "tier": "Must Learn",
+      "title": "Merge Sort & Recurrence Complexity Analysis",
+      "definitions": [
+        {
+          "term": "Stable Sort",
+          "definition": "Preserves the relative ordering of elements with equal keys."
+        },
+        {
+          "term": "Divide & Conquer",
+          "definition": "Splits a problem into independent subproblems, solves them recursively, and combines results."
+        }
+      ],
+      "explanation": "Merge Sort achieves deterministic O(n log n) worst-case time complexity via T(n) = 2T(n/2) + O(n), making it reliable for linked lists and external disk sorting.",
+      "algorithm": [
+        "If array length <= 1, return.",
+        "Split array at mid = (left + right) / 2.",
+        "Recursively sort left and right halves.",
+        "Merge sorted halves using two read indices i, j."
+      ],
+      "diagramType": "sorting-searching",
+      "exampleProgram": {
+        "language": "python",
+        "code": "def merge_sort(a):\n    if len(a) <= 1: return a\n    m = len(a) // 2\n    l, r = merge_sort(a[:m]), merge_sort(a[m:])\n    out, i, j = [], 0, 0\n    while i < len(l) and j < len(r):\n        if l[i] <= r[j]: out.append(l[i]); i += 1\n        else: out.append(r[j]); j += 1\n    return out + l[i:] + r[j:]\nprint(merge_sort([5, 1, 4, 2]))",
+        "output": "[1, 2, 4, 5]"
+      },
+      "revisionNotes": [
+        "Worst-case time: O(n log n)",
+        "Auxiliary space: O(n) for arrays, O(log n) stack for linked lists"
+      ],
+      "verifiedPracticeNote": "Frequently paired with Quick Sort comparison questions (stability, worst-case pivot, in-place behavior).",
+      "mcqs": [
+        {
+          "id": "imp-mcq-2",
+          "question": "What is the worst-case time complexity of Merge Sort?",
+          "options": [
+            "O(n)",
+            "O(n log n)",
+            "O(n^2)",
+            "O(log n)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Merge Sort always divides in half and merges in O(n), yielding O(n log n) in best, average, and worst cases."
+        }
+      ],
+      "relatedProblemId": "prob-merge-sort"
+    },
+    {
+      "id": "imp-avl-rotations",
+      "subjectSlug": "ads",
+      "subjectName": "ADS",
+      "tier": "Important",
+      "title": "AVL Tree Balance Factor & Rotations (LL, RR, LR, RL)",
+      "definitions": [
+        {
+          "term": "Balance Factor",
+          "definition": "BF(node) = height(left) - height(right), constrained to {-1, 0, +1}."
+        }
+      ],
+      "explanation": "Whenever insertion or deletion pushes |BF| to 2, local tree rotations restore O(log n) height without breaking the BST inorder property.",
+      "algorithm": [
+        "LL case (BF > 1, key < left.key): Right Rotate root.",
+        "RR case (BF < -1, key > right.key): Left Rotate root.",
+        "LR case (BF > 1, key > left.key): Left Rotate left child, then Right Rotate root.",
+        "RL case (BF < -1, key < right.key): Right Rotate right child, then Left Rotate root."
+      ],
+      "diagramType": "trees-graphs",
+      "exampleProgram": {
+        "language": "python",
+        "code": "# Balance factor check\ndef bf(left_h, right_h):\n    return left_h - right_h\nprint(\"Balanced?\" , abs(bf(3, 2)) <= 1)",
+        "output": "Balanced? True"
+      },
+      "revisionNotes": [
+        "Single rotations fix outer imbalances (LL, RR)",
+        "Double rotations fix inner zig-zag imbalances (LR, RL)"
+      ],
+      "verifiedPracticeNote": "Standard university ADS problem: trace step-by-step insertion of 6–8 keys into an empty AVL tree.",
+      "mcqs": [
+        {
+          "id": "imp-mcq-3",
+          "question": "Which rotation fixes an insertion into the right subtree of the left child?",
+          "options": [
+            "Single Left",
+            "Single Right",
+            "LR Double Rotation",
+            "RL Double Rotation"
+          ],
+          "correctIndex": 2,
+          "explanation": "Left child -> Right subtree triggers an LR imbalance, fixed by Left Rotate on left child followed by Right Rotate on root."
+        }
+      ]
+    },
+    {
+      "id": "imp-dijkstra-greedy",
+      "subjectSlug": "ads",
+      "subjectName": "ADS",
+      "tier": "Important",
+      "title": "Dijkstra Single-Source Shortest Path",
+      "definitions": [
+        {
+          "term": "Edge Relaxation",
+          "definition": "Updating dist[v] = min(dist[v], dist[u] + weight(u,v)) when a shorter path via u is found."
+        }
+      ],
+      "explanation": "Using a Min-Heap priority queue, Dijkstra greedily settles the closest unvisited node in O((V + E) log V) time for graphs with non-negative edge weights.",
+      "algorithm": [
+        "Set dist[src] = 0, all others = INF.",
+        "Push (0, src) into Min-Heap.",
+        "Pop smallest (d, u); if d > dist[u], skip stale entry.",
+        "Relax every outgoing edge (u, v, w) and push improved (dist[v], v)."
+      ],
+      "diagramType": "trees-graphs",
+      "exampleProgram": {
+        "language": "python",
+        "code": "import heapq\ng = {0: [(1, 4), (2, 1)], 2: [(1, 2)], 1: []}\ndist = {0: 0, 1: 999, 2: 999}\npq = [(0, 0)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]: continue\n    for v, w in g[u]:\n        if d + w < dist[v]: dist[v] = d + w; heapq.heappush(pq, (dist[v], v))\nprint(dist)",
+        "output": "{0: 0, 1: 3, 2: 1}"
+      },
+      "revisionNotes": [
+        "Requires weights >= 0",
+        "Use Bellman-Ford if negative edges exist"
+      ],
+      "verifiedPracticeNote": "Classic weighted graph coding and trace question.",
+      "mcqs": [
+        {
+          "id": "imp-mcq-4",
+          "question": "Why does Dijkstra fail when negative edge weights exist?",
+          "options": [
+            "Priority queues cannot store negative integers",
+            "A settled vertex may later receive a shorter path through a negative edge",
+            "Graphs with negative weights cannot have cycles",
+            "Adjacency lists disallow negative numbers"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dijkstra assumes path lengths only increase monotonically as edges are added."
+        }
+      ],
+      "relatedProblemId": "prob-dijkstra"
+    },
+    {
+      "id": "imp-circular-queue-practice",
+      "subjectSlug": "dsa",
+      "subjectName": "DSA",
+      "tier": "Additional Practice",
+      "title": "Circular Queue Ring Buffer Arithmetic",
+      "definitions": [
+        {
+          "term": "Ring Buffer",
+          "definition": "Fixed-size array treating index N-1 as adjacent to index 0 via modulo arithmetic."
+        }
+      ],
+      "explanation": "Circular queues prevent false overflow when elements are dequeued from the front of a linear array.",
+      "algorithm": [
+        "Initialize front = 0, rear = -1, count = 0.",
+        "Enqueue: rear = (rear + 1) % cap; arr[rear] = val; count++;",
+        "Dequeue: val = arr[front]; front = (front + 1) % cap; count--;"
+      ],
+      "diagramType": "stack-queue",
+      "exampleProgram": {
+        "language": "c",
+        "code": "#include <stdio.h>\nint main() {\n    int cap = 4, front = 2, rear = 3;\n    rear = (rear + 1) % cap;\n    printf(\"Wrapped rear index: %d\\n\", rear);\n    return 0;\n}",
+        "output": "Wrapped rear index: 0"
+      },
+      "revisionNotes": [
+        "Track count variable to cleanly separate full vs empty states"
+      ],
+      "verifiedPracticeNote": "Useful for embedded systems and interview queue design.",
+      "mcqs": [
+        {
+          "id": "imp-mcq-5",
+          "question": "In a circular array of capacity 5, if rear is 4 and one item is enqueued, what is the new rear?",
+          "options": [
+            "5",
+            "0",
+            "1",
+            "-1"
+          ],
+          "correctIndex": 1,
+          "explanation": "(4 + 1) % 5 = 0."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "prob-sum-two",
+      "slug": "sum-of-two-integers",
+      "title": "Sum of Two Integers",
+      "category": "C Programming",
+      "topicTag": "Fundamentals & I/O",
+      "difficulty": "Beginner",
+      "statement": "Read two integers A and B from standard input and print their sum A + B.",
+      "inputFormat": "Two space-separated integers A and B.",
+      "outputFormat": "A single integer representing A + B.",
+      "constraints": [
+        "-10^9 <= A, B <= 10^9"
+      ],
+      "hints": [
+        "Use long long in C/C++ if numbers approach 2 * 10^9.",
+        "Trim trailing spaces carefully."
+      ],
+      "solutionExplanation": "Parse both integers from stdin, add them using 64-bit integer arithmetic to avoid overflow, and print the sum.",
+      "starterCode": {
+        "c": "#include <stdio.h>\n\nint main() {\n    long long a, b;\n    if (scanf(\"%lld %lld\", &a, &b) == 2) {\n        printf(\"%lld\\n\", a + b);\n    }\n    return 0;\n}",
+        "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    if (cin >> a >> b) {\n        cout << a + b << \"\\n\";\n    }\n    return 0;\n}",
+        "python": "a, b = map(int, input().split())\nprint(a + b)\n",
+        "javascript": "const fs = require(\"fs\");\nconst [a, b] = fs.readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconsole.log(a + b);\n",
+        "java": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(sc.nextLong() + sc.nextLong());\n    }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-sum-1",
+          "input": "4 7",
+          "expectedOutput": "11",
+          "isHidden": false,
+          "explanation": "4 + 7 = 11"
+        },
+        {
+          "id": "tc-sum-2",
+          "input": "-12 5",
+          "expectedOutput": "-7",
+          "isHidden": false,
+          "explanation": "-12 + 5 = -7"
+        },
+        {
+          "id": "tc-sum-3",
+          "input": "1000000000 1000000000",
+          "expectedOutput": "2000000000",
+          "isHidden": true
+        },
+        {
+          "id": "tc-sum-4",
+          "input": "0 0",
+          "expectedOutput": "0",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "prob-pattern-pyramid",
+      "slug": "star-pyramid-pattern",
+      "title": "Centered Star Pyramid Pattern",
+      "category": "C Programming",
+      "topicTag": "Loops & Patterns",
+      "difficulty": "Beginner",
+      "statement": "Given an integer N, print a centered star pyramid of N rows. Row i (1-indexed) has (N - i) leading spaces followed by (2*i - 1) asterisks (*).",
+      "inputFormat": "A single integer N (1 <= N <= 20).",
+      "outputFormat": "N lines forming the star pyramid (no trailing spaces after the stars).",
+      "constraints": [
+        "1 <= N <= 20"
+      ],
+      "hints": [
+        "Outer loop runs i from 1 to N.",
+        "First inner loop prints N - i spaces; second inner loop prints 2*i - 1 stars."
+      ],
+      "solutionExplanation": "Use nested loops: for each row i from 1..N, print N - i spaces and 2*i - 1 stars, then newline.",
+      "starterCode": {
+        "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) printf(\" \");\n        for (int k = 0; k < 2 * i - 1; k++) printf(\"*\");\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+        "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    for (int i = 1; i <= n; i++) {\n        cout << string(n - i, ' ') << string(2 * i - 1, '*') << \"\\n\";\n    }\n    return 0;\n}",
+        "python": "n = int(input())\nfor i in range(1, n + 1):\n    print(\" \" * (n - i) + \"*\" * (2 * i - 1))\n",
+        "javascript": "const n = Number(require(\"fs\").readFileSync(0, \"utf8\").trim());\nfor (let i = 1; i <= n; i++) {\n  console.log(\" \".repeat(n - i) + \"*\".repeat(2 * i - 1));\n}\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    int n = new Scanner(System.in).nextInt();\n    for (int i = 1; i <= n; i++) {\n      System.out.println(\" \".repeat(n - i) + \"*\".repeat(2 * i - 1));\n    }\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-pyr-1",
+          "input": "3",
+          "expectedOutput": "  *\n ***\n*****",
+          "isHidden": false,
+          "explanation": "3 rows centered pyramid"
+        },
+        {
+          "id": "tc-pyr-2",
+          "input": "1",
+          "expectedOutput": "*",
+          "isHidden": false,
+          "explanation": "Single row pyramid"
+        },
+        {
+          "id": "tc-pyr-3",
+          "input": "4",
+          "expectedOutput": "   *\n  ***\n *****\n*******",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-11T00:00:00.000Z"
+    },
+    {
+      "id": "prob-reverse-array",
+      "slug": "reverse-an-array",
+      "title": "Reverse an Array In-Place",
+      "category": "C Programming",
+      "topicTag": "Arrays",
+      "difficulty": "Beginner",
+      "statement": "Given N integers, reverse the array and print the reversed elements separated by single spaces.",
+      "inputFormat": "First line contains integer N. Second line contains N space-separated integers.",
+      "outputFormat": "N space-separated integers in reversed order.",
+      "constraints": [
+        "1 <= N <= 1000",
+        "-10^6 <= arr[i] <= 10^6"
+      ],
+      "hints": [
+        "Use two indices left = 0 and right = N - 1, swapping until left >= right."
+      ],
+      "solutionExplanation": "Two-pointer swapping reverses the array in O(N) time and O(1) extra space.",
+      "starterCode": {
+        "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    int a[1005];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int l = 0, r = n - 1; l < r; l++, r--) {\n        int t = a[l]; a[l] = a[r]; a[r] = t;\n    }\n    for (int i = 0; i < n; i++) printf(\"%d%s\", a[i], i + 1 < n ? \" \" : \"\");\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    reverse(a.begin(), a.end());\n    for (int i = 0; i < n; i++) cout << a[i] << (i + 1 < n ? \" \" : \"\");\n    return 0;\n}",
+        "python": "n = int(input())\narr = list(map(int, input().split()))\nprint(*arr[::-1])\n",
+        "javascript": "const data = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst n = data[0], arr = data.slice(1, 1 + n);\nconsole.log(arr.reverse().join(\" \"));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    for (int i = n - 1; i >= 0; i--) System.out.print(a[i] + (i > 0 ? \" \" : \"\"));\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-rev-1",
+          "input": "5\n1 2 3 4 5",
+          "expectedOutput": "5 4 3 2 1",
+          "isHidden": false
+        },
+        {
+          "id": "tc-rev-2",
+          "input": "3\n10 20 30",
+          "expectedOutput": "30 20 10",
+          "isHidden": false
+        },
+        {
+          "id": "tc-rev-3",
+          "input": "1\n99",
+          "expectedOutput": "99",
+          "isHidden": true
+        },
+        {
+          "id": "tc-rev-4",
+          "input": "4\n-5 0 8 -2",
+          "expectedOutput": "-2 8 0 -5",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-12T00:00:00.000Z"
+    },
+    {
+      "id": "prob-palindrome-string",
+      "slug": "palindrome-string-check",
+      "title": "Palindrome String Check",
+      "category": "C Programming",
+      "topicTag": "Strings",
+      "difficulty": "Beginner",
+      "statement": "Read a single lowercase word S and print YES if it is a palindrome, otherwise print NO.",
+      "inputFormat": "A single string S without spaces.",
+      "outputFormat": "YES or NO.",
+      "constraints": [
+        "1 <= |S| <= 1000"
+      ],
+      "hints": [
+        "Compare s[left] and s[right] moving inward from both ends."
+      ],
+      "solutionExplanation": "Two-pointer comparison checks symmetry around the center in O(|S|) time and O(1) extra space.",
+      "starterCode": {
+        "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[1005];\n    if (scanf(\"%1000s\", s) != 1) return 0;\n    int l = 0, r = (int)strlen(s) - 1, ok = 1;\n    while (l < r) {\n        if (s[l] != s[r]) { ok = 0; break; }\n        l++; r--;\n    }\n    printf(\"%s\\n\", ok ? \"YES\" : \"NO\");\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string s; cin >> s;\n    string r(s.rbegin(), s.rend());\n    cout << (s == r ? \"YES\" : \"NO\") << \"\\n\";\n    return 0;\n}",
+        "python": "s = input().strip()\nprint(\"YES\" if s == s[::-1] else \"NO\")\n",
+        "javascript": "const s = require(\"fs\").readFileSync(0, \"utf8\").trim();\nconsole.log(s === s.split(\"\").reverse().join(\"\") ? \"YES\" : \"NO\");\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    String s = new Scanner(System.in).next();\n    String r = new StringBuilder(s).reverse().toString();\n    System.out.println(s.equals(r) ? \"YES\" : \"NO\");\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-pal-1",
+          "input": "racecar",
+          "expectedOutput": "YES",
+          "isHidden": false
+        },
+        {
+          "id": "tc-pal-2",
+          "input": "learnora",
+          "expectedOutput": "NO",
+          "isHidden": false
+        },
+        {
+          "id": "tc-pal-3",
+          "input": "a",
+          "expectedOutput": "YES",
+          "isHidden": true
+        },
+        {
+          "id": "tc-pal-4",
+          "input": "abba",
+          "expectedOutput": "YES",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-13T00:00:00.000Z"
+    },
+    {
+      "id": "prob-factorial-recursion",
+      "slug": "factorial-via-recursion",
+      "title": "Factorial Using Recursion",
+      "category": "C Programming",
+      "topicTag": "Functions & Recursion",
+      "difficulty": "Beginner",
+      "statement": "Compute N! (factorial of N) recursively for a non-negative integer N (0 <= N <= 20).",
+      "inputFormat": "Single integer N.",
+      "outputFormat": "Single integer N!.",
+      "constraints": [
+        "0 <= N <= 20",
+        "Use 64-bit integer (unsigned long long / long long)"
+      ],
+      "hints": [
+        "Base case: 0! = 1 and 1! = 1."
+      ],
+      "solutionExplanation": "Define fact(n) = (n <= 1) ? 1 : n * fact(n - 1) using 64-bit integers since 20! fits in unsigned/signed 64-bit int.",
+      "starterCode": {
+        "c": "#include <stdio.h>\nlong long fact(int n) { return n <= 1 ? 1LL : n * fact(n - 1); }\nint main() {\n    int n;\n    if (scanf(\"%d\", &n) == 1) printf(\"%lld\\n\", fact(n));\n    return 0;\n}",
+        "cpp": "#include <iostream>\nusing namespace std;\nlong long fact(int n) { return n <= 1 ? 1LL : n * fact(n - 1); }\nint main() { int n; cin >> n; cout << fact(n) << \"\\n\"; return 0; }",
+        "python": "def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(int(input())))\n",
+        "javascript": "const n = Number(require(\"fs\").readFileSync(0, \"utf8\").trim());\nconst fact = (x) => (x <= 1 ? 1 : x * fact(x - 1));\nconsole.log(fact(n));\n",
+        "java": "import java.util.*;\npublic class Main {\n  static long fact(int n) { return n <= 1 ? 1L : n * fact(n - 1); }\n  public static void main(String[] args) { System.out.println(fact(new Scanner(System.in).nextInt())); }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-fac-1",
+          "input": "5",
+          "expectedOutput": "120",
+          "isHidden": false
+        },
+        {
+          "id": "tc-fac-2",
+          "input": "0",
+          "expectedOutput": "1",
+          "isHidden": false
+        },
+        {
+          "id": "tc-fac-3",
+          "input": "12",
+          "expectedOutput": "479001600",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-14T00:00:00.000Z"
+    },
+    {
+      "id": "prob-pointer-sum",
+      "slug": "pointer-array-sum",
+      "title": "Pointer-Based Array Sum & Max",
+      "category": "C Programming",
+      "topicTag": "Pointers",
+      "difficulty": "Intermediate",
+      "statement": "Read N integers into an array and traverse it using pointer arithmetic (*p) to print \"<sum> <max>\".",
+      "inputFormat": "First line N, second line N integers.",
+      "outputFormat": "Two space-separated integers: total sum and maximum element.",
+      "constraints": [
+        "1 <= N <= 1000"
+      ],
+      "hints": [
+        "Initialize int *p = arr; and advance p++ while keeping track of max."
+      ],
+      "solutionExplanation": "Walk p from arr to arr + n - 1, accumulating *p and tracking the largest *p encountered.",
+      "starterCode": {
+        "c": "#include <stdio.h>\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int arr[1005];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    int *p = arr;\n    long long sum = 0;\n    int mx = *p;\n    for (int i = 0; i < n; i++, p++) {\n        sum += *p;\n        if (*p > mx) mx = *p;\n    }\n    printf(\"%lld %d\\n\", sum, mx);\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; cin >> n; vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    long long sum = 0; int mx = a[0];\n    for (int *p = a.data(); p < a.data() + n; p++) { sum += *p; if (*p > mx) mx = *p; }\n    cout << sum << \" \" << mx << \"\\n\";\n    return 0;\n}",
+        "python": "n = int(input())\na = list(map(int, input().split()))\nprint(sum(a), max(a))\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst a = d.slice(1, 1 + d[0]);\nconsole.log(a.reduce((x, y) => x + y, 0), Math.max(...a));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(); long sum = 0; int mx = Integer.MIN_VALUE;\n    for (int i = 0; i < n; i++) { int v = sc.nextInt(); sum += v; if (v > mx) mx = v; }\n    System.out.println(sum + \" \" + mx);\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-ps-1",
+          "input": "4\n3 9 2 6",
+          "expectedOutput": "20 9",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ps-2",
+          "input": "3\n-5 -2 -9",
+          "expectedOutput": "-16 -2",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ps-3",
+          "input": "1\n42",
+          "expectedOutput": "42 42",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "prob-binary-search",
+      "slug": "binary-search-sorted-array",
+      "title": "Binary Search in Sorted Array",
+      "category": "DSA",
+      "topicTag": "Searching",
+      "difficulty": "Beginner",
+      "statement": "Given a sorted array of N distinct integers and a target T, print the 0-based index of T or -1 if absent.",
+      "inputFormat": "Line 1: N and T. Line 2: N sorted space-separated integers.",
+      "outputFormat": "Single integer index or -1.",
+      "constraints": [
+        "1 <= N <= 10^5"
+      ],
+      "hints": [
+        "Compute mid = lo + (hi - lo) / 2 to prevent integer overflow."
+      ],
+      "solutionExplanation": "Halve the search window [lo, hi] at each step by comparing arr[mid] against T in O(log N) time.",
+      "starterCode": {
+        "c": "#include <stdio.h>\nint main() {\n    int n, t; if (scanf(\"%d %d\", &n, &t) != 2) return 0;\n    int a[100005];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    int l = 0, r = n - 1, ans = -1;\n    while (l <= r) {\n        int m = l + (r - l) / 2;\n        if (a[m] == t) { ans = m; break; }\n        if (a[m] < t) l = m + 1; else r = m - 1;\n    }\n    printf(\"%d\\n\", ans);\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, t; cin >> n >> t; vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int l = 0, r = n - 1, ans = -1;\n    while (l <= r) { int m = l + (r - l) / 2; if (a[m] == t) { ans = m; break; } if (a[m] < t) l = m + 1; else r = m - 1; }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+        "python": "n, t = map(int, input().split())\na = list(map(int, input().split()))\nl, r, ans = 0, n - 1, -1\nwhile l <= r:\n    m = (l + r) // 2\n    if a[m] == t: ans = m; break\n    if a[m] < t: l = m + 1\n    else: r = m - 1\nprint(ans)\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst n = d[0], t = d[1], a = d.slice(2, 2 + n);\nlet l = 0, r = n - 1, ans = -1;\nwhile (l <= r) { const m = (l + r) >> 1; if (a[m] === t) { ans = m; break; } if (a[m] < t) l = m + 1; else r = m - 1; }\nconsole.log(ans);\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), t = sc.nextInt();\n    int[] a = new int[n]; for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    int l = 0, r = n - 1, ans = -1;\n    while (l <= r) { int m = l + (r - l) / 2; if (a[m] == t) { ans = m; break; } if (a[m] < t) l = m + 1; else r = m - 1; }\n    System.out.println(ans);\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-bs-1",
+          "input": "5 12\n2 5 8 12 16",
+          "expectedOutput": "3",
+          "isHidden": false
+        },
+        {
+          "id": "tc-bs-2",
+          "input": "5 7\n2 5 8 12 16",
+          "expectedOutput": "-1",
+          "isHidden": false
+        },
+        {
+          "id": "tc-bs-3",
+          "input": "1 10\n10",
+          "expectedOutput": "0",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-16T00:00:00.000Z"
+    },
+    {
+      "id": "prob-valid-parentheses",
+      "slug": "valid-parentheses-stack",
+      "title": "Valid Parentheses (Stack)",
+      "category": "DSA",
+      "topicTag": "Stacks",
+      "difficulty": "Intermediate",
+      "statement": "Given a string containing (), {}, and [], print VALID if brackets close in the correct order, else INVALID.",
+      "inputFormat": "Single line string S.",
+      "outputFormat": "VALID or INVALID.",
+      "constraints": [
+        "1 <= |S| <= 10^4"
+      ],
+      "hints": [
+        "Push opening brackets onto a stack; on closing bracket, check if stack top matches."
+      ],
+      "solutionExplanation": "Use a LIFO stack in O(N) time. Every closing bracket must match the most recent unclosed opening bracket.",
+      "starterCode": {
+        "c": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[10005], st[10005];\n    if (scanf(\"%10000s\", s) != 1) return 0;\n    int top = -1, ok = 1;\n    for (int i = 0; s[i]; i++) {\n        char c = s[i];\n        if (c == '(' || c == '[' || c == '{') st[++top] = c;\n        else {\n            if (top < 0) { ok = 0; break; }\n            char o = st[top--];\n            if ((c == ')' && o != '(') || (c == ']' && o != '[') || (c == '}' && o != '{')) { ok = 0; break; }\n        }\n    }\n    printf(\"%s\\n\", (ok && top == -1) ? \"VALID\" : \"INVALID\");\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <stack>\nusing namespace std;\nint main() {\n    string s; cin >> s; stack<char> st; bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { ok = false; break; }\n            char o = st.top(); st.pop();\n            if ((c == ')' && o != '(') || (c == ']' && o != '[') || (c == '}' && o != '{')) { ok = false; break; }\n        }\n    }\n    cout << (ok && st.empty() ? \"VALID\" : \"INVALID\") << \"\\n\";\n    return 0;\n}",
+        "python": "s = input().strip()\nst, pairs, ok = [], {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}, True\nfor c in s:\n    if c in \"([{\": st.append(c)\n    elif not st or st.pop() != pairs.get(c): ok = False; break\nprint(\"VALID\" if ok and not st else \"INVALID\")\n",
+        "javascript": "const s = require(\"fs\").readFileSync(0, \"utf8\").trim();\nconst st = [], map = { \")\": \"(\", \"]\": \"[\", \"}\": \"{\" };\nlet ok = true;\nfor (const c of s) {\n  if (\"([{\".includes(c)) st.push(c);\n  else if (!st.length || st.pop() !== map[c]) { ok = false; break; }\n}\nconsole.log(ok && st.length === 0 ? \"VALID\" : \"INVALID\");\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    String s = new Scanner(System.in).next();\n    Deque<Character> st = new ArrayDeque<>(); boolean ok = true;\n    for (char c : s.toCharArray()) {\n      if (c == '(' || c == '[' || c == '{') st.push(c);\n      else if (st.isEmpty()) { ok = false; break; }\n      else { char o = st.pop(); if ((c==')'&&o!='(')||(c==']'&&o!='[')||(c=='}'&&o!='{')) { ok = false; break; } }\n    }\n    System.out.println(ok && st.isEmpty() ? \"VALID\" : \"INVALID\");\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-vp-1",
+          "input": "{[()]}",
+          "expectedOutput": "VALID",
+          "isHidden": false
+        },
+        {
+          "id": "tc-vp-2",
+          "input": "([)]",
+          "expectedOutput": "INVALID",
+          "isHidden": false
+        },
+        {
+          "id": "tc-vp-3",
+          "input": "(((",
+          "expectedOutput": "INVALID",
+          "isHidden": true
+        },
+        {
+          "id": "tc-vp-4",
+          "input": "()[]{}",
+          "expectedOutput": "VALID",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-17T00:00:00.000Z"
+    },
+    {
+      "id": "prob-merge-sort",
+      "slug": "merge-sort-array",
+      "title": "Sort Array with Merge Sort",
+      "category": "DSA",
+      "topicTag": "Sorting",
+      "difficulty": "Intermediate",
+      "statement": "Given N integers, sort them in non-decreasing order using Merge Sort and print them separated by spaces.",
+      "inputFormat": "Line 1: N. Line 2: N integers.",
+      "outputFormat": "Sorted integers separated by single spaces.",
+      "constraints": [
+        "1 <= N <= 50000"
+      ],
+      "hints": [
+        "Split at mid, recursively sort halves, merge with temporary buffer."
+      ],
+      "solutionExplanation": "Merge Sort guarantees O(N log N) time even on reverse-sorted arrays.",
+      "starterCode": {
+        "c": "#include <stdio.h>\n#include <stdlib.h>\nvoid merge(int a[], int l, int m, int r) {\n    int n1 = m - l + 1, n2 = r - m;\n    int *L = malloc(n1 * sizeof(int)), *R = malloc(n2 * sizeof(int));\n    for (int i = 0; i < n1; i++) L[i] = a[l + i];\n    for (int j = 0; j < n2; j++) R[j] = a[m + 1 + j];\n    int i = 0, j = 0, k = l;\n    while (i < n1 && j < n2) a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];\n    while (i < n1) a[k++] = L[i++];\n    while (j < n2) a[k++] = R[j++];\n    free(L); free(R);\n}\nvoid msort(int a[], int l, int r) { if (l < r) { int m = l + (r - l) / 2; msort(a, l, m); msort(a, m + 1, r); merge(a, l, m, r); } }\nint main() {\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    int *a = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    msort(a, 0, n - 1);\n    for (int i = 0; i < n; i++) printf(\"%d%s\", a[i], i + 1 < n ? \" \" : \"\");\n    free(a);\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nvoid msort(vector<int>& a, int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    msort(a, l, m); msort(a, m + 1, r);\n    vector<int> tmp; int i = l, j = m + 1;\n    while (i <= m && j <= r) tmp.push_back(a[i] <= a[j] ? a[i++] : a[j++]);\n    while (i <= m) tmp.push_back(a[i++]);\n    while (j <= r) tmp.push_back(a[j++]);\n    for (int k = 0; k < (int)tmp.size(); k++) a[l + k] = tmp[k];\n}\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    msort(a, 0, n - 1);\n    for (int i = 0; i < n; i++) cout << a[i] << (i + 1 < n ? \" \" : \"\");\n    return 0;\n}",
+        "python": "def msort(a):\n    if len(a) <= 1: return a\n    m = len(a) // 2\n    L, R = msort(a[:m]), msort(a[m:])\n    res, i, j = [], 0, 0\n    while i < len(L) and j < len(R):\n        if L[i] <= R[j]: res.append(L[i]); i += 1\n        else: res.append(R[j]); j += 1\n    return res + L[i:] + R[j:]\nn = int(input())\nprint(*msort(list(map(int, input().split()))))\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst a = d.slice(1, 1 + d[0]);\nfunction msort(arr) {\n  if (arr.length <= 1) return arr;\n  const m = arr.length >> 1, L = msort(arr.slice(0, m)), R = msort(arr.slice(m));\n  const res = []; let i = 0, j = 0;\n  while (i < L.length && j < R.length) res.push(L[i] <= R[j] ? L[i++] : R[j++]);\n  return res.concat(L.slice(i), R.slice(j));\n}\nconsole.log(msort(a).join(\" \"));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in); int n = sc.nextInt(); int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt(); Arrays.sort(a);\n    StringBuilder sb = new StringBuilder();\n    for (int i = 0; i < n; i++) sb.append(a[i]).append(i + 1 < n ? \" \" : \"\");\n    System.out.println(sb);\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-ms-1",
+          "input": "6\n38 27 43 3 9 82",
+          "expectedOutput": "3 9 27 38 43 82",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ms-2",
+          "input": "4\n5 5 1 2",
+          "expectedOutput": "1 2 5 5",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ms-3",
+          "input": "5\n5 4 3 2 1",
+          "expectedOutput": "1 2 3 4 5",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-18T00:00:00.000Z"
+    },
+    {
+      "id": "prob-two-sum",
+      "slug": "two-sum-indices",
+      "title": "Two Sum (Hash Map)",
+      "category": "Interview Coding",
+      "topicTag": "Hashing",
+      "difficulty": "Beginner",
+      "statement": "Given N integers and a target T, find two distinct indices i < j such that nums[i] + nums[j] == T. Print \"i j\".",
+      "inputFormat": "Line 1: N T. Line 2: N integers.",
+      "outputFormat": "Two space-separated 0-based indices i j.",
+      "constraints": [
+        "2 <= N <= 10^4",
+        "Exactly one valid pair exists"
+      ],
+      "hints": [
+        "Store value -> index in a dictionary/map as you scan left to right."
+      ],
+      "solutionExplanation": "Checking whether (target - nums[j]) has already been seen takes O(1) average time per element.",
+      "starterCode": {
+        "c": "#include <stdio.h>\nint main() {\n    int n, t; scanf(\"%d %d\", &n, &t);\n    int a[10005]; for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (a[i] + a[j] == t) { printf(\"%d %d\\n\", i, j); return 0; }\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    int n, t; cin >> n >> t; unordered_map<int, int> mp;\n    for (int i = 0; i < n; i++) { int x; cin >> x; if (mp.count(t - x)) { cout << mp[t - x] << \" \" << i << \"\\n\"; return 0; } mp[x] = i; }\n    return 0;\n}",
+        "python": "n, t = map(int, input().split())\na = list(map(int, input().split()))\nseen = {}\nfor i, x in enumerate(a):\n    if t - x in seen:\n        print(seen[t - x], i)\n        break\n    seen[x] = i\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst n = d[0], t = d[1], a = d.slice(2, 2 + n), seen = new Map();\nfor (let i = 0; i < n; i++) { if (seen.has(t - a[i])) { console.log(seen.get(t - a[i]), i); break; } seen.set(a[i], i); }\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in); int n = sc.nextInt(), t = sc.nextInt();\n    Map<Integer, Integer> mp = new HashMap<>();\n    for (int i = 0; i < n; i++) { int x = sc.nextInt(); if (mp.containsKey(t - x)) { System.out.println(mp.get(t - x) + \" \" + i); return; } mp.put(x, i); }\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-ts-1",
+          "input": "4 9\n2 7 11 15",
+          "expectedOutput": "0 1",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ts-2",
+          "input": "3 6\n3 2 4",
+          "expectedOutput": "1 2",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ts-3",
+          "input": "4 -3\n-5 2 8 1",
+          "expectedOutput": "0 1",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-19T00:00:00.000Z"
+    },
+    {
+      "id": "prob-kth-smallest",
+      "slug": "kth-smallest-min-heap",
+      "title": "Kth Smallest Element (Min Heap)",
+      "category": "ADS",
+      "topicTag": "Heaps & Priority Queues",
+      "difficulty": "Intermediate",
+      "statement": "Given N integers and K, find the Kth smallest element (1-indexed) using a Min Heap or sorting.",
+      "inputFormat": "Line 1: N K. Line 2: N integers.",
+      "outputFormat": "Single integer representing Kth smallest value.",
+      "constraints": [
+        "1 <= K <= N <= 10^4"
+      ],
+      "hints": [
+        "Heapify all N elements in O(N) then pop K times."
+      ],
+      "solutionExplanation": "Building a min-heap takes O(N) and popping K times takes O(K log N).",
+      "starterCode": {
+        "c": "#include <stdio.h>\n#include <stdlib.h>\nint cmp(const void *a, const void *b) { return (*(int*)a - *(int*)b); }\nint main() { int n, k; scanf(\"%d %d\", &n, &k); int a[10005]; for (int i=0;i<n;i++) scanf(\"%d\",&a[i]); qsort(a,n,sizeof(int),cmp); printf(\"%d\\n\", a[k-1]); return 0; }",
+        "cpp": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, k; cin >> n >> k;\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int i = 0; i < n; i++) { int x; cin >> x; pq.push(x); }\n    while (--k) pq.pop();\n    cout << pq.top() << \"\\n\";\n    return 0;\n}",
+        "python": "import heapq\nn, k = map(int, input().split())\na = list(map(int, input().split()))\nheapq.heapify(a)\nfor _ in range(k - 1): heapq.heappop(a)\nprint(heapq.heappop(a))\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst n = d[0], k = d[1], a = d.slice(2, 2 + n).sort((x, y) => x - y);\nconsole.log(a[k - 1]);\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in); int n = sc.nextInt(), k = sc.nextInt();\n    PriorityQueue<Integer> pq = new PriorityQueue<>();\n    for (int i = 0; i < n; i++) pq.add(sc.nextInt());\n    while (--k > 0) pq.poll();\n    System.out.println(pq.peek());\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-ks-1",
+          "input": "5 3\n15 3 22 8 1",
+          "expectedOutput": "8",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ks-2",
+          "input": "4 1\n9 4 7 2",
+          "expectedOutput": "2",
+          "isHidden": false
+        },
+        {
+          "id": "tc-ks-3",
+          "input": "4 4\n9 4 7 2",
+          "expectedOutput": "9",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-20T00:00:00.000Z"
+    },
+    {
+      "id": "prob-segment-tree-sum",
+      "slug": "segment-tree-range-sum",
+      "title": "Range Sum Queries (Segment Tree)",
+      "category": "ADS",
+      "topicTag": "Segment Trees",
+      "difficulty": "Advanced",
+      "statement": "Given an array of N integers and Q queries of form \"L R\" (0-indexed inclusive), print the sum of elements in [L, R] for each query.",
+      "inputFormat": "Line 1: N Q. Line 2: N integers. Next Q lines: L R.",
+      "outputFormat": "Q lines, each with the range sum.",
+      "constraints": [
+        "1 <= N, Q <= 10^4"
+      ],
+      "hints": [
+        "Build a recursive Segment Tree of size 4*N to answer each [L, R] query in O(log N)."
+      ],
+      "solutionExplanation": "Segment Tree decomposes [L, R] into O(log N) pre-aggregated interval nodes.",
+      "starterCode": {
+        "c": "#include <stdio.h>\nlong long seg[40005], a[10005];\nvoid build(int idx, int l, int r) {\n    if (l == r) { seg[idx] = a[l]; return; }\n    int m = (l + r) / 2;\n    build(2*idx, l, m); build(2*idx+1, m+1, r);\n    seg[idx] = seg[2*idx] + seg[2*idx+1];\n}\nlong long query(int idx, int l, int r, int ql, int qr) {\n    if (qr < l || r < ql) return 0;\n    if (ql <= l && r <= qr) return seg[idx];\n    int m = (l + r) / 2;\n    return query(2*idx, l, m, ql, qr) + query(2*idx+1, m+1, r, ql, qr);\n}\nint main() {\n    int n, q; if (scanf(\"%d %d\", &n, &q) != 2) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    build(1, 0, n - 1);\n    while (q--) { int l, r; scanf(\"%d %d\", &l, &r); printf(\"%lld\\n\", query(1, 0, n - 1, l, r)); }\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nvector<long long> seg, a;\nvoid build(int idx, int l, int r) { if (l == r) { seg[idx] = a[l]; return; } int m = (l + r) / 2; build(2*idx, l, m); build(2*idx+1, m+1, r); seg[idx] = seg[2*idx] + seg[2*idx+1]; }\nlong long query(int idx, int l, int r, int ql, int qr) { if (qr < l || r < ql) return 0; if (ql <= l && r <= qr) return seg[idx]; int m = (l + r) / 2; return query(2*idx, l, m, ql, qr) + query(2*idx+1, m+1, r, ql, qr); }\nint main() { int n, q; cin >> n >> q; a.resize(n); seg.resize(4*n); for (int i=0;i<n;i++) cin>>a[i]; build(1,0,n-1); while(q--){ int l,r; cin>>l>>r; cout<<query(1,0,n-1,l,r)<<\"\\n\"; } return 0; }",
+        "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\nn, q = data[0], data[1]\na = data[2:2+n]\nseg = [0] * (4 * n)\ndef build(idx, l, r):\n    if l == r: seg[idx] = a[l]; return\n    m = (l + r) // 2; build(2*idx, l, m); build(2*idx+1, m+1, r)\n    seg[idx] = seg[2*idx] + seg[2*idx+1]\ndef query(idx, l, r, ql, qr):\n    if qr < l or r < ql: return 0\n    if ql <= l and r <= qr: return seg[idx]\n    m = (l + r) // 2\n    return query(2*idx, l, m, ql, qr) + query(2*idx+1, m+1, r, ql, qr)\nbuild(1, 0, n - 1)\npos = 2 + n\nfor _ in range(q):\n    print(query(1, 0, n - 1, data[pos], data[pos+1])); pos += 2\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst n = d[0], q = d[1], a = d.slice(2, 2 + n);\nconst seg = new Array(4 * n).fill(0);\nfunction build(i, l, r) { if (l === r) { seg[i] = a[l]; return; } const m = (l + r) >> 1; build(2*i, l, m); build(2*i+1, m+1, r); seg[i] = seg[2*i] + seg[2*i+1]; }\nfunction query(i, l, r, ql, qr) { if (qr < l || r < ql) return 0; if (ql <= l && r <= qr) return seg[i]; const m = (l + r) >> 1; return query(2*i, l, m, ql, qr) + query(2*i+1, m+1, r, ql, qr); }\nbuild(1, 0, n - 1);\nfor (let k = 0; k < q; k++) console.log(query(1, 0, n - 1, d[2+n+2*k], d[2+n+2*k+1]));\n",
+        "java": "import java.util.*;\npublic class Main {\n  static long[] seg, a;\n  static void build(int i, int l, int r) { if (l==r){seg[i]=a[l];return;} int m=(l+r)/2; build(2*i,l,m); build(2*i+1,m+1,r); seg[i]=seg[2*i]+seg[2*i+1]; }\n  static long query(int i, int l, int r, int ql, int qr) { if (qr<l||r<ql)return 0; if (ql<=l&&r<=qr)return seg[i]; int m=(l+r)/2; return query(2*i,l,m,ql,qr)+query(2*i+1,m+1,r,ql,qr); }\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in); int n=sc.nextInt(), q=sc.nextInt(); a=new long[n]; seg=new long[4*n];\n    for(int i=0;i<n;i++) a[i]=sc.nextLong(); build(1,0,n-1);\n    while(q-->0) System.out.println(query(1,0,n-1,sc.nextInt(),sc.nextInt()));\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-st-1",
+          "input": "5 2\n1 3 5 7 9\n1 3\n0 4",
+          "expectedOutput": "15\n25",
+          "isHidden": false
+        },
+        {
+          "id": "tc-st-2",
+          "input": "4 1\n2 4 6 8\n2 2",
+          "expectedOutput": "6",
+          "isHidden": false
+        },
+        {
+          "id": "tc-st-3",
+          "input": "5 2\n10 -2 4 8 1\n0 2\n1 4",
+          "expectedOutput": "12\n11",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-21T00:00:00.000Z"
+    },
+    {
+      "id": "prob-dijkstra",
+      "slug": "dijkstra-shortest-path",
+      "title": "Dijkstra's Shortest Path",
+      "category": "ADS",
+      "topicTag": "Graph Algorithms",
+      "difficulty": "Advanced",
+      "statement": "Given a directed weighted graph with V vertices (0..V-1) and E edges, print shortest distances from vertex 0 to every vertex (print -1 if unreachable).",
+      "inputFormat": "Line 1: V E. Next E lines: u v w (non-negative w).",
+      "outputFormat": "V space-separated integers.",
+      "constraints": [
+        "1 <= V <= 1000",
+        "0 <= w <= 10^5"
+      ],
+      "hints": [
+        "Use a min-priority queue storing (distance, vertex)."
+      ],
+      "solutionExplanation": "Relax outgoing edges greedily using a min-heap in O((V + E) log V).",
+      "starterCode": {
+        "c": "#include <stdio.h>\n#define INF 1000000000\nint adj[105][105], w[105][105], deg[105];\nint main() {\n    int V, E; if (scanf(\"%d %d\", &V, &E) != 2) return 0;\n    for (int i = 0; i < E; i++) { int u, v, wt; scanf(\"%d %d %d\", &u, &v, &wt); adj[u][deg[u]] = v; w[u][deg[u]++] = wt; }\n    int dist[105], vis[105] = {0};\n    for (int i = 0; i < V; i++) dist[i] = INF;\n    dist[0] = 0;\n    for (int it = 0; it < V; it++) {\n        int u = -1;\n        for (int i = 0; i < V; i++) if (!vis[i] && (u == -1 || dist[i] < dist[u])) u = i;\n        if (u == -1 || dist[u] == INF) break;\n        vis[u] = 1;\n        for (int j = 0; j < deg[u]; j++) { int v = adj[u][j], wt = w[u][j]; if (dist[u] + wt < dist[v]) dist[v] = dist[u] + wt; }\n    }\n    for (int i = 0; i < V; i++) printf(\"%d%s\", dist[i] == INF ? -1 : dist[i], i + 1 < V ? \" \" : \"\");\n    return 0;\n}",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\nint main() {\n    int V, E; cin >> V >> E;\n    vector<vector<pair<int,int>>> g(V);\n    for (int i = 0; i < E; i++) { int u, v, w; cin >> u >> v >> w; g[u].push_back({v, w}); }\n    const long long INF = 1e18; vector<long long> d(V, INF); d[0] = 0;\n    priority_queue<pair<long long,int>, vector<pair<long long,int>>, greater<>> pq;\n    pq.push({0, 0});\n    while (!pq.empty()) { auto [du, u] = pq.top(); pq.pop(); if (du > d[u]) continue; for (auto [v, w] : g[u]) if (du + w < d[v]) { d[v] = du + w; pq.push({d[v], v}); } }\n    for (int i = 0; i < V; i++) cout << (d[i] == INF ? -1 : d[i]) << (i + 1 < V ? \" \" : \"\");\n    return 0;\n}",
+        "python": "import heapq, sys\ndata = list(map(int, sys.stdin.read().split()))\nV, E = data[0], data[1]\ng = [[] for _ in range(V)]\nfor i in range(E):\n    u, v, w = data[2+3*i], data[3+3*i], data[4+3*i]\n    g[u].append((v, w))\ndist = [10**18] * V; dist[0] = 0\npq = [(0, 0)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]: continue\n    for v, w in g[u]:\n        if d + w < dist[v]: dist[v] = d + w; heapq.heappush(pq, (dist[v], v))\nprint(*[-1 if x >= 10**18 else x for x in dist])\n",
+        "javascript": "const d = require(\"fs\").readFileSync(0, \"utf8\").trim().split(/\\s+/).map(Number);\nconst V = d[0], E = d[1], g = Array.from({ length: V }, () => []);\nfor (let i = 0; i < E; i++) g[d[2+3*i]].push([d[3+3*i], d[4+3*i]]);\nconst dist = new Array(V).fill(Infinity), vis = new Array(V).fill(false); dist[0] = 0;\nfor (let it = 0; it < V; it++) {\n  let u = -1;\n  for (let i = 0; i < V; i++) if (!vis[i] && (u === -1 || dist[i] < dist[u])) u = i;\n  if (u === -1 || dist[u] === Infinity) break;\n  vis[u] = true;\n  for (const [v, w] of g[u]) if (dist[u] + w < dist[v]) dist[v] = dist[u] + w;\n}\nconsole.log(dist.map(x => (x === Infinity ? -1 : x)).join(\" \"));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in); int V=sc.nextInt(), E=sc.nextInt();\n    List<List<int[]>> g = new ArrayList<>(); for(int i=0;i<V;i++) g.add(new ArrayList<>());\n    for(int i=0;i<E;i++) g.get(sc.nextInt()).add(new int[]{sc.nextInt(), sc.nextInt()});\n    long[] dist = new long[V]; Arrays.fill(dist, Long.MAX_VALUE); dist[0]=0;\n    PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(a->a[0])); pq.add(new long[]{0,0});\n    while(!pq.isEmpty()){ long[] cur=pq.poll(); long d=cur[0]; int u=(int)cur[1]; if(d>dist[u])continue; for(int[] e:g.get(u)) if(d+e[1]<dist[e[0]]){dist[e[0]]=d+e[1]; pq.add(new long[]{dist[e[0]], e[0]});} }\n    StringBuilder sb=new StringBuilder();\n    for(int i=0;i<V;i++) sb.append(dist[i]==Long.MAX_VALUE?-1:dist[i]).append(i+1<V?\" \":\"\");\n    System.out.println(sb);\n  }\n}\n"
+      },
+      "testCases": [
+        {
+          "id": "tc-dj-1",
+          "input": "3 3\n0 1 4\n0 2 1\n2 1 2",
+          "expectedOutput": "0 3 1",
+          "isHidden": false
+        },
+        {
+          "id": "tc-dj-2",
+          "input": "4 2\n0 1 5\n1 2 3",
+          "expectedOutput": "0 5 8 -1",
+          "isHidden": false
+        },
+        {
+          "id": "tc-dj-3",
+          "input": "4 4\n0 1 2\n0 2 6\n1 3 3\n2 3 1",
+          "expectedOutput": "0 2 6 5",
+          "isHidden": true
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-01-22T00:00:00.000Z"
+    }
+  ],
+  "submissions": [],
+  "quizzes": [
+    {
+      "id": "quiz-c-unit1-5",
+      "subjectSlug": "c-programming",
+      "subjectName": "C Programming",
+      "title": "C Programming Complete Examination (Output, Debugging & Concepts)",
+      "quizMode": "Full Subject Exam",
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "qc-1",
+          "topic": "Pointers & Arrays",
+          "questionType": "Output Prediction",
+          "prompt": "What does the following C snippet print?",
+          "codeSnippet": "int a[] = {10, 20, 30, 40};\nint *p = a + 1;\nprintf(\"%d\", *(p + 2));",
+          "options": [
+            "20",
+            "30",
+            "40",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanation": "p points to a[1] (20). p + 2 points to a[3], whose value is 40."
+        },
+        {
+          "id": "qc-2",
+          "topic": "Control Statements",
+          "questionType": "Debugging",
+          "prompt": "Why does the loop below print only once or misbehave?",
+          "codeSnippet": "for (int i = 0; i < 5; i++);\n{\n    printf(\"%d \", i);\n}",
+          "options": [
+            "The semicolon right after for(...) creates an empty loop body and i goes out of scope.",
+            "printf requires %f instead of %d.",
+            "i++ is illegal in C.",
+            "Braces cannot follow a for loop."
+          ],
+          "correctIndex": 0,
+          "explanation": "A trailing semicolon after the for header terminates the loop statement early, and i declared in the for header is out of scope in the block below."
+        },
+        {
+          "id": "qc-3",
+          "topic": "Structures & Unions",
+          "questionType": "MCQ",
+          "prompt": "Which memory behavior differentiates a union from a struct in C?",
+          "options": [
+            "A union allocates contiguous separate offsets for every field.",
+            "All members of a union share the same starting memory address.",
+            "A union cannot hold int fields.",
+            "Structs cannot be passed to functions."
+          ],
+          "correctIndex": 1,
+          "explanation": "In a union, all members overlay the same memory space sized to the largest member."
+        },
+        {
+          "id": "qc-4",
+          "topic": "Strings",
+          "questionType": "MCQ",
+          "prompt": "What marks the end of a valid C string in memory?",
+          "options": [
+            "Space character ' '",
+            "Newline '\\n'",
+            "Null character '\\0'",
+            "EOF (-1)"
+          ],
+          "correctIndex": 2,
+          "explanation": "C strings are terminated by the null byte '\\0' (ASCII 0)."
+        },
+        {
+          "id": "qc-5",
+          "topic": "Dynamic Memory",
+          "questionType": "Algorithm",
+          "prompt": "Which <stdlib.h> function both allocates heap memory and zero-initializes every byte?",
+          "options": [
+            "malloc",
+            "calloc",
+            "realloc",
+            "free"
+          ],
+          "correctIndex": 1,
+          "explanation": "calloc(count, size) allocates count * size bytes and sets all bits to 0."
+        }
+      ]
+    },
+    {
+      "id": "quiz-dsa-core",
+      "subjectSlug": "dsa",
+      "subjectName": "DSA",
+      "title": "DSA Core Concepts & Complexity Quiz",
+      "quizMode": "Unit-Wise",
+      "durationMinutes": 12,
+      "questions": [
+        {
+          "id": "qd-1",
+          "topic": "Complexity Analysis",
+          "questionType": "Algorithm",
+          "prompt": "What is the worst-case time complexity of Binary Search on a sorted array of N items?",
+          "options": [
+            "O(1)",
+            "O(log N)",
+            "O(N)",
+            "O(N log N)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each comparison eliminates half of the remaining search interval, giving O(log N)."
+        },
+        {
+          "id": "qd-2",
+          "topic": "Trees & BST",
+          "questionType": "MCQ",
+          "prompt": "Which traversal of a Binary Search Tree produces elements in ascending sorted order?",
+          "options": [
+            "Preorder",
+            "Inorder",
+            "Postorder",
+            "Level-Order"
+          ],
+          "correctIndex": 1,
+          "explanation": "Inorder visits Left -> Root -> Right, matching left < root < right."
+        },
+        {
+          "id": "qd-3",
+          "topic": "Graphs",
+          "questionType": "Algorithm",
+          "prompt": "Which data structure does Breadth-First Search (BFS) use to track frontier vertices?",
+          "options": [
+            "Stack",
+            "Queue",
+            "Min Heap",
+            "Disjoint Set"
+          ],
+          "correctIndex": 1,
+          "explanation": "BFS uses a FIFO Queue to explore vertices by increasing distance from the source."
+        },
+        {
+          "id": "qd-4",
+          "topic": "Sorting",
+          "questionType": "MCQ",
+          "prompt": "Which sorting algorithm guarantees O(N log N) worst-case time and is stable?",
+          "options": [
+            "Quick Sort",
+            "Selection Sort",
+            "Merge Sort",
+            "Bubble Sort"
+          ],
+          "correctIndex": 2,
+          "explanation": "Merge Sort consistently runs in O(N log N) and preserves relative order of equal keys."
+        }
+      ]
+    },
+    {
+      "id": "quiz-ads-advanced",
+      "subjectSlug": "ads",
+      "subjectName": "ADS",
+      "title": "Advanced Data Structures Mastery Test",
+      "quizMode": "Topic-Wise",
+      "durationMinutes": 12,
+      "questions": [
+        {
+          "id": "qa-1",
+          "topic": "AVL Trees",
+          "questionType": "Algorithm",
+          "prompt": "What is the maximum allowed |balance factor| in a valid AVL Tree?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "log N"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every node in an AVL tree maintains |height(left) - height(right)| <= 1."
+        },
+        {
+          "id": "qa-2",
+          "topic": "B+ Trees",
+          "questionType": "MCQ",
+          "prompt": "Why do relational database engines prefer B+ Trees over standard B-Trees?",
+          "options": [
+            "B+ Trees store no keys in internal nodes",
+            "B+ Trees keep all data pointers in a linked leaf layer for fast range scans",
+            "B+ Trees avoid disk blocks completely",
+            "B+ Trees require O(N) height"
+          ],
+          "correctIndex": 1,
+          "explanation": "B+ Trees pack more routing keys in internal nodes and link leaf pages sequentially."
+        },
+        {
+          "id": "qa-3",
+          "topic": "Heaps",
+          "questionType": "Algorithm",
+          "prompt": "What is the tight time complexity of building a Binary Heap bottom-up from N elements?",
+          "options": [
+            "O(log N)",
+            "O(N)",
+            "O(N log N)",
+            "O(N^2)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Floyd's bottom-up heapify sums work across heights to a geometric series bounded by O(N)."
+        },
+        {
+          "id": "qa-4",
+          "topic": "Graph Algorithms",
+          "questionType": "MCQ",
+          "prompt": "Which algorithm builds a Minimum Spanning Tree by sorting edges and using Disjoint Set Union?",
+          "options": [
+            "Dijkstra's Algorithm",
+            "Kruskal's Algorithm",
+            "Floyd-Warshall",
+            "Topological Sort"
+          ],
+          "correctIndex": 1,
+          "explanation": "Kruskal's algorithm sorts edges by weight and merges components with Union-Find."
+        }
+      ]
+    }
+  ],
+  "quizAttempts": [],
+  "feedback": [],
+  "adminCredential": null
+}
