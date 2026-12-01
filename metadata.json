@@ -2,5 +2,7 @@
   "name": "LEARNORA — Smart Learning & Programming Practice Ecosystem",
   "description": "Full-stack programming education platform with animated visualizers, subject marathons, Monaco IDE with compiler diagnostics, test case evaluation, quizzes, and progress analytics.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

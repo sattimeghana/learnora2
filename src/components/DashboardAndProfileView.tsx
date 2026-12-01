@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Award, CheckCircle2, Flame, MessageSquare, Lock, User as UserIcon } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, assetUrl } from '../lib/api';
 import type {
   Course,
   MarathonPlaylist,
@@ -144,7 +144,7 @@ export const DashboardAndProfileView: React.FC<DashboardAndProfileViewProps> = (
       <div className="space-y-6 max-w-4xl">
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-wrap items-center gap-5">
           <img
-            src={user.avatarUrl || '/src/assets/images/academy_avatar_default_1796142625346.jpg'}
+            src={assetUrl(user.avatarUrl || '/src/assets/images/academy_avatar_default_1796142625346.jpg')}
             alt={user.name}
             referrerPolicy="no-referrer"
             className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700"

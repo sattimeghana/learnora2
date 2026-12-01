@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Clock, CheckCircle2, Code2, Save } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, assetUrl } from '../lib/api';
 import { LessonPlayer, formatDuration } from './LessonPlayer';
 import type { MarathonPlaylist, UserProfile } from '../../shared/types';
 
@@ -111,7 +111,7 @@ export const MarathonsView: React.FC<MarathonsViewProps> = ({
           </div>
           <div className="lg:col-span-5 relative min-h-[190px] bg-slate-900">
             <img
-              src="/src/assets/images/academy_marathon_focus_1796142625593.jpg"
+              src={assetUrl('/src/assets/images/academy_marathon_focus_1796142625593.jpg')}
               alt="Focused engineering study desk for marathon revision"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"

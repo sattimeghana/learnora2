@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, LogIn, UserPlus, AlertCircle } from 'lucide-react';
 import { api, setAuthToken } from '../lib/api';
 import type { UserProfile } from '../../shared/types';
@@ -24,19 +24,32 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (open) {
+      setMode(initialMode);
+      setError(null);
+    }
+  }, [open, initialMode]);
+
   if (!open) return null;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setLoading(true);
+    const cleanEmail = email.trim();
     try {
       if (mode === 'register') {
-        const res = await api.register({ name, email, password, targetTrack });
+        const res = await api.register({
+          name: name.trim() || undefined,
+          email: cleanEmail,
+          password,
+          targetTrack,
+        });
         setAuthToken(res.token);
         onAuthenticated(res.user, res.token);
       } else {
-        const res = await api.login({ email, password });
+        const res = await api.login({ email: cleanEmail, password });
         setAuthToken(res.token);
         onAuthenticated(res.user, res.token);
       }
@@ -63,8 +76,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               {mode === 'login'
-                ? 'Sign in with your email and password. New emails register automatically as student accounts.'
-                : 'Save lesson progress, code submissions, and quiz scores.'}
+                ? 'Sign in with any valid email and password (min 6 chars). New emails register automatically.'
+                : 'Enter any valid email and password (min 6 chars) to create your student account.'}
             </p>
           </div>
           <button
@@ -119,12 +132,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {mode === 'register' && (
             <div>
               <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                Full Name
+                Full Name (optional)
               </label>
               <input
                 type="text"
-                required
-                minLength={2}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Meghana Satti"
@@ -157,7 +168,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
+              placeholder="Minimum 6 characters (e.g., 123456)"
               className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
           </div>

@@ -23,7 +23,7 @@ import {
   ArrowRight,
   MessageSquare,
 } from 'lucide-react';
-import { api, setAuthToken, type PublicCodingProblem } from './lib/api';
+import { api, assetUrl, setAuthToken, type PublicCodingProblem } from './lib/api';
 import { AuthModal } from './components/AuthModal';
 import { AnimatedVisualizer } from './components/AnimatedVisualizer';
 import { CoursesView } from './components/CoursesView';
@@ -148,6 +148,8 @@ export default function App() {
       setImportantTopics(iRes.importantTopics);
       setProblems(pRes.problems);
       setQuizzes(qRes.quizzes);
+    } catch {
+      // Keep UI responsive even if catalog fetch fails
     } finally {
       setLoadingCatalog(false);
     }
@@ -398,7 +400,7 @@ export default function App() {
 
                       <div className="lg:col-span-5 relative min-h-[260px] bg-slate-900">
                         <img
-                          src="/src/assets/images/hero_learnora_studio_1796142623722.jpg"
+                          src={assetUrl('/src/assets/images/hero_learnora_studio_1796142623722.jpg')}
                           alt="Computer science study desk with binary tree visualization and code editor"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
@@ -429,7 +431,7 @@ export default function App() {
                   <section className="grid md:grid-cols-3 gap-6">
                     <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
                       <img
-                        src="/src/assets/images/academy_c_systems_1796142624039.jpg"
+                        src={assetUrl('/src/assets/images/academy_c_systems_1796142624039.jpg')}
                         alt="Memory blocks and pointer visualization"
                         referrerPolicy="no-referrer"
                         className="h-44 w-full object-cover"
@@ -454,7 +456,7 @@ export default function App() {
 
                     <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
                       <img
-                        src="/src/assets/images/academy_dsa_trees_1796142624776.jpg"
+                        src={assetUrl('/src/assets/images/academy_dsa_trees_1796142624776.jpg')}
                         alt="Balanced trees, graphs, and sorting bars"
                         referrerPolicy="no-referrer"
                         className="h-44 w-full object-cover"
@@ -488,7 +490,7 @@ export default function App() {
 
                     <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
                       <img
-                        src="/src/assets/images/academy_marathon_focus_1796142625593.jpg"
+                        src={assetUrl('/src/assets/images/academy_marathon_focus_1796142625593.jpg')}
                         alt="Focused study marathon desk"
                         referrerPolicy="no-referrer"
                         className="h-44 w-full object-cover"

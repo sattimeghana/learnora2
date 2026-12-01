@@ -55,29 +55,48 @@ export function createApiRouter(): Router {
   // ---------------- AUTH ----------------
   router.post('/auth/register', async (req, res) => {
     const schema = z.object({
-      name: z.string().trim().min(2).max(80),
+      name: z.string().trim().max(80).optional(),
       email: z.string().trim().email().max(120),
       password: z.string().min(6).max(128),
       targetTrack: z.string().trim().max(80).optional(),
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid registration data.' });
+      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Valid email and password (min 6 chars) are required.' });
       return;
     }
 
     const email = parsed.data.email.toLowerCase();
     const existing = await db.findUserByEmail(email);
     if (existing) {
-      res.status(409).json({ error: 'An account with this email already exists.' });
+      if (await verifyPassword(parsed.data.password, existing.passwordHash)) {
+        const updated = (await recordUserActivity(existing.id)) ?? existing;
+        const token = signAuthToken(updated);
+        res.json({ token, user: sanitizeUser(updated) });
+        return;
+      }
+      res.status(409).json({ error: 'An account with this email already exists with a different password.' });
       return;
     }
+
+    const rawPrefix = email.split('@')[0]?.replace(/[._-]+/g, ' ').trim() || 'Student';
+    const derivedName = rawPrefix
+      .split(/\s+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ')
+      .slice(0, 60);
+    const finalName =
+      parsed.data.name && parsed.data.name.length >= 2
+        ? parsed.data.name
+        : derivedName.length >= 2
+          ? derivedName
+          : 'LEARNORA Student';
 
     const passwordHash = await hashPassword(parsed.data.password);
     const today = todayKey();
     const newUser = await db.createUser({
       id: `usr_${crypto.randomUUID()}`,
-      name: parsed.data.name,
+      name: finalName,
       email,
       passwordHash,
       role: 'student',
