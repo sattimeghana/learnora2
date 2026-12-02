@@ -34,6 +34,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [selectedExampleIdx, setSelectedExampleIdx] = useState(0);
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({});
+  const [personalNotes, setPersonalNotes] = useState<Record<string, string>>({});
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -287,6 +288,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5 tabular-nums">
                           <Clock className="w-3 h-3" />
                           <span>{formatDuration(topic.videoDurationSec)}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>Video &amp; Notes</span>
                         </div>
                       </div>
                       {done && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />}
@@ -303,13 +306,23 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           {activeTopic && (
             <>
               <LessonPlayer
+                key={activeTopic.id}
                 title={activeTopic.title}
+                subjectName={activeCourse.shortName}
                 durationSec={activeTopic.videoDurationSec}
+                summary={activeTopic.summary}
+                explanation={activeTopic.explanation}
+                realWorldExample={activeTopic.realWorldExample}
+                algorithmSteps={activeTopic.algorithmSteps}
+                codeSnippet={activeTopic.codeExamples[0]?.code}
+                codeLanguage={activeTopic.codeExamples[0]?.language}
+                expectedOutput={activeTopic.codeExamples[0]?.expectedOutput}
+                revisionNotes={activeTopic.revisionNotes}
+                complexity={activeTopic.complexity}
                 videoUrl={activeTopic.videoUrl}
                 visualizerType={activeTopic.visualizerType || 'loops'}
                 completed={isTopicCompleted}
                 onMarkComplete={() => handleCompleteTopic(activeCourse.id, activeTopic!.id)}
-                narrationSteps={activeTopic.algorithmSteps}
               />
 
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-6">
@@ -416,15 +429,31 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                 {/* Revision Notes & Interview Q&A */}
                 <div className="grid md:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2 flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5" /> Revision Notes
-                    </h3>
-                    <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-                      {activeTopic.revisionNotes.map((n, i) => (
-                        <li key={i}>{n}</li>
-                      ))}
-                    </ul>
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2 flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5" /> Revision Notes
+                      </h3>
+                      <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        {activeTopic.revisionNotes.map((n, i) => (
+                          <li key={i}>{n}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">
+                        My Topic Notes
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={personalNotes[activeTopic.id] || ''}
+                        onChange={(e) =>
+                          setPersonalNotes((prev) => ({ ...prev, [activeTopic!.id]: e.target.value }))
+                        }
+                        placeholder={`Jot down key points for ${activeTopic.title}...`}
+                        className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      />
+                    </div>
                   </div>
                   <div>
                     <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">

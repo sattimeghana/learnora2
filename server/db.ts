@@ -84,9 +84,28 @@ function readDiskStore(): DiskStore {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<DiskStore>;
     const initial = buildInitialStore();
+    const seedTopicVisMap = new Map<string, Course['units'][number]['topics'][number]['visualizerType']>();
+    for (const sc of SEED_COURSES) {
+      for (const su of sc.units) {
+        for (const st of su.topics) {
+          if (st.visualizerType) seedTopicVisMap.set(st.id, st.visualizerType);
+        }
+      }
+    }
+    const hydratedCourses = (parsed.courses && parsed.courses.length > 0 ? parsed.courses : initial.courses).map((c) => ({
+      ...c,
+      units: c.units.map((u) => ({
+        ...u,
+        topics: u.topics.map((t) => ({
+          ...t,
+          visualizerType: t.visualizerType || seedTopicVisMap.get(t.id),
+        })),
+      })),
+    }));
+
     memoryStore = {
       users: parsed.users ?? [],
-      courses: parsed.courses && parsed.courses.length > 0 ? parsed.courses : initial.courses,
+      courses: hydratedCourses,
       marathons: parsed.marathons && parsed.marathons.length > 0 ? parsed.marathons : initial.marathons,
       importantTopics:
         parsed.importantTopics && parsed.importantTopics.length > 0

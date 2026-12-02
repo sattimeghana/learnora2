@@ -122,7 +122,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: 'Score: 92 / 100, Pi: 3.14',
               },
             ],
-            ['Identifiers are case-sensitive', 'Never start identifiers with digits', 'Prefer const over magic numbers']
+            ['Identifiers are case-sensitive', 'Never start identifiers with digits', 'Prefer const over magic numbers'],
+            { visualizerType: 'pointers' }
           ),
           makeTopic(
             'c-u1-types-ops-io',
@@ -143,7 +144,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: 'Sum=19 Div=3 Mod=3 Exact=3.75',
               },
             ],
-            ['Use &var in scanf for scalar types', 'Cast one operand to double for floating division', 'sizeof(type) yields bytes']
+            ['Use &var in scanf for scalar types', 'Cast one operand to double for floating division', 'sizeof(type) yields bytes'],
+            { visualizerType: 'loops' }
           ),
         ],
       },
@@ -277,7 +279,7 @@ export const SEED_COURSES: Course[] = [
               },
             ],
             ['Missing base case causes stack overflow', 'Call by value copies arguments', 'Tail recursion reduces stack depth'],
-            { relatedProblemId: 'prob-factorial-recursion' }
+            { visualizerType: 'stack-queue', relatedProblemId: 'prob-factorial-recursion' }
           ),
           makeTopic(
             'c-u4-pointers',
@@ -328,7 +330,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: 'Aarav: 95 (Level 2)',
               },
             ],
-            ['struct size includes alignment padding', 'union size equals its largest field', 'Use -> when accessing via struct pointer']
+            ['struct size includes alignment padding', 'union size equals its largest field', 'Use -> when accessing via struct pointer'],
+            { visualizerType: 'pointers' }
           ),
           makeTopic(
             'c-u5-dma-files',
@@ -579,7 +582,7 @@ export const SEED_COURSES: Course[] = [
               },
             ],
             ['Hash lookup is O(1) average, O(n) worst-case', 'Memoization caches overlapping recursive subproblems'],
-            { complexity: { time: 'O(1) avg lookup', space: 'O(n)' }, relatedProblemId: 'prob-two-sum' }
+            { complexity: { time: 'O(1) avg lookup', space: 'O(n)' }, visualizerType: 'arrays', relatedProblemId: 'prob-two-sum' }
           ),
         ],
       },
@@ -650,7 +653,7 @@ export const SEED_COURSES: Course[] = [
               },
             ],
             ['B-Tree stores data in internal & leaf nodes', 'B+ Tree stores data only in linked leaves for O(log_m N + k) range scans'],
-            { complexity: { time: 'O(log_m n)', space: 'O(n)' } }
+            { complexity: { time: 'O(log_m n)', space: 'O(n)' }, visualizerType: 'trees-graphs' }
           ),
         ],
       },
@@ -680,7 +683,7 @@ export const SEED_COURSES: Course[] = [
               },
             ],
             ['Build heap takes O(n), not O(n log n)', 'Extract min/max takes O(log n)'],
-            { complexity: { time: 'O(log n) push/pop', space: 'O(n)' }, relatedProblemId: 'prob-kth-smallest' }
+            { complexity: { time: 'O(log n) push/pop', space: 'O(n)' }, visualizerType: 'trees-graphs', relatedProblemId: 'prob-kth-smallest' }
           ),
           makeTopic(
             'ads-tries-segtree-fenwick',
@@ -702,7 +705,7 @@ export const SEED_COURSES: Course[] = [
               },
             ],
             ['Trie lookup depends only on key length L', 'Segment Tree requires 4*n array size', 'Fenwick uses n+1 array size'],
-            { complexity: { time: 'O(log n) range / O(L) trie', space: 'O(n)' }, relatedProblemId: 'prob-segment-tree-sum' }
+            { complexity: { time: 'O(log n) range / O(L) trie', space: 'O(n)' }, visualizerType: 'trees-graphs', relatedProblemId: 'prob-segment-tree-sum' }
           ),
           makeTopic(
             'ads-dsu-graphs-hashing',
@@ -762,7 +765,7 @@ export const SEED_COURSES: Course[] = [
               },
             ],
             ['dict and set use hash tables', 'tuple is hashable if its elements are immutable'],
-            { relatedProblemId: 'prob-two-sum' }
+            { visualizerType: 'arrays', relatedProblemId: 'prob-two-sum' }
           ),
         ],
       },
@@ -799,7 +802,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: 'Sum=20',
               },
             ],
-            ['Always override hashCode when overriding equals', 'Use StringBuilder inside loops']
+            ['Always override hashCode when overriding equals', 'Use StringBuilder inside loops'],
+            { visualizerType: 'arrays' }
           ),
         ],
       },
@@ -836,7 +840,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: '10 20 30 40 ',
               },
             ],
-            ['std::vector grows geometrically (amortized O(1) push_back)', 'unordered_map is O(1) avg, map is O(log n)']
+            ['std::vector grows geometrically (amortized O(1) push_back)', 'unordered_map is O(1) avg, map is O(log n)'],
+            { visualizerType: 'sorting-searching' }
           ),
         ],
       },
@@ -873,7 +878,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: '1 2 6',
               },
             ],
-            ['Microtasks drain before next macrotask', 'const prevents reassignment, not object mutation']
+            ['Microtasks drain before next macrotask', 'const prevents reassignment, not object mutation'],
+            { visualizerType: 'stack-queue' }
           ),
         ],
       },
@@ -910,7 +916,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: 'Valid REST payload: true',
               },
             ],
-            ['GET is idempotent and safe', 'Use parameterized queries and strict schema validation']
+            ['GET is idempotent and safe', 'Use parameterized queries and strict schema validation'],
+            { visualizerType: 'stack-queue' }
           ),
         ],
       },
@@ -947,7 +954,8 @@ export const SEED_COURSES: Course[] = [
                 expectedOutput: "A+ = ['A', 'B', 'C']",
               },
             ],
-            ['BCNF is strictly stronger than 3NF', 'Write-Ahead Logging ensures Durability & Atomicity']
+            ['BCNF is strictly stronger than 3NF', 'Write-Ahead Logging ensures Durability & Atomicity'],
+            { visualizerType: 'trees-graphs' }
           ),
         ],
       },

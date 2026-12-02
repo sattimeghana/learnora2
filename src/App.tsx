@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { api, assetUrl, setAuthToken, type PublicCodingProblem } from './lib/api';
 import { AuthModal } from './components/AuthModal';
-import { AnimatedVisualizer } from './components/AnimatedVisualizer';
+import { AnimatedLearningView } from './components/AnimatedLearningView';
 import { CoursesView } from './components/CoursesView';
 import { MarathonsView } from './components/MarathonsView';
 import { ImportantTopicsView } from './components/ImportantTopicsView';
@@ -615,18 +615,11 @@ export default function App() {
               )}
 
               {route === 'animated' && (
-                <div className="space-y-6">
-                  <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-                    <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                      Animated Topic-Wise Learning Studio
-                    </h1>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                      Step through loops, pointers, arrays, linked lists, stacks/queues, trees/graphs, and sorting
-                      algorithms at your own pace.
-                    </p>
-                  </div>
-                  <AnimatedVisualizer initialType="loops" allowModeSwitch={true} />
-                </div>
+                <AnimatedLearningView
+                  courses={courses}
+                  user={user}
+                  onOpenProblemInIDE={openProblemInIDE}
+                />
               )}
 
               {route === 'marathons' && (

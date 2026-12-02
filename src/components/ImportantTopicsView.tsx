@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Code2, BookOpen } from 'lucide-react';
-import { AnimatedVisualizer } from './AnimatedVisualizer';
+import { LessonPlayer } from './LessonPlayer';
 import type { ImportantTier, ImportantTopicEntry } from '../../shared/types';
 
 interface ImportantTopicsViewProps {
@@ -83,6 +83,22 @@ export const ImportantTopicsView: React.FC<ImportantTopicsViewProps> = ({
         <div className="lg:col-span-8 space-y-6">
           {active && (
             <>
+              <LessonPlayer
+                key={active.id}
+                title={active.title}
+                subjectName={active.subjectName}
+                durationSec={360}
+                summary={active.explanation}
+                explanation={active.explanation}
+                algorithmSteps={active.algorithm}
+                codeSnippet={active.exampleProgram.code}
+                codeLanguage={active.exampleProgram.language}
+                expectedOutput={active.exampleProgram.output}
+                revisionNotes={active.revisionNotes}
+                visualizerType={active.diagramType}
+                videoUrl={active.videoUrl}
+              />
+
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -194,13 +210,6 @@ export const ImportantTopicsView: React.FC<ImportantTopicsViewProps> = ({
                     })}
                   </div>
                 )}
-              </div>
-
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">
-                  Interactive Diagram for {active.title}
-                </h3>
-                <AnimatedVisualizer initialType={active.diagramType} allowModeSwitch={false} />
               </div>
             </>
           )}

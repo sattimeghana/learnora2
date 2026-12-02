@@ -162,8 +162,15 @@ export const MarathonsView: React.FC<MarathonsViewProps> = ({
           {/* Player + Notes */}
           <div className="lg:col-span-8 space-y-5">
             <LessonPlayer
+              key={`${active.id}-${activeChapter.id}`}
               title={`${active.title} — ${activeChapter.title}`}
+              subjectName={active.subjectName}
               durationSec={activeChapter.durationSec}
+              summary={activeChapter.summary}
+              explanation={activeChapter.summary}
+              algorithmSteps={activeChapter.keyTakeaways}
+              codeSnippet={activeChapter.codeSnippet}
+              revisionNotes={activeChapter.keyTakeaways}
               videoUrl={activeChapter.videoUrl || active.videoUrl}
               visualizerType={activeChapter.visualizerType || 'loops'}
               initialSeconds={user?.marathonResume?.[active.id]?.seconds ?? 0}
@@ -180,7 +187,6 @@ export const MarathonsView: React.FC<MarathonsViewProps> = ({
                 }
               }}
               onMarkComplete={() => saveProgress(true, activeChapter.durationSec)}
-              narrationSteps={activeChapter.keyTakeaways}
             />
 
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
